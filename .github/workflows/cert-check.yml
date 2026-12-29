@@ -1,0 +1,30 @@
+name: cert-check
+
+on:
+  schedule:
+    - cron: "45 22 * * *"   # 每天 06:45 Asia/Shanghai
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cert-check.yml"
+      - "scripts/check_cert.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  issues: write
+
+jobs:
+  cert-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 巡检 HTTPS 证书（异常自动触发重新校验并开 Issue）
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/check_cert.py
