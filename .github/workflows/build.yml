@@ -1,0 +1,85 @@
+name: build-and-deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "scripts/**"
+      - "data/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch images and assets (only missing files)
+        run: python3 scripts/fetch_images.py || echo "some assets missing, continue"
+
+      - name: Install Pillow (image optimization)
+        run: pip install --quiet pillow
+
+      - name: Optimize images (WebP multi-size variants)
+        run: python3 scripts/optimize_images.py || echo "optimize skipped, fallback to originals"
+
+      - name: Build static site
+        run: python3 scripts/build.py
+
+      - name: SEO audit (non-blocking)
+        run: python3 scripts/seo_audit.py || true
+
+      - name: Write Bing site verification file
+        run: |
+          printf '%s\n' '<?xml version="1.0"?>' '<users>' '	<user>982ADB8511C7817E0683A0265B7D82A5</user>' '</users>' > dist/BingSiteAuth.xml
+          cat dist/BingSiteAuth.xml
+
+      - name: Commit fetched assets back to repo
+        run: |
+          git config user.name "kjpwr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add img assets
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync fetched images/assets"
+            git pull --rebase origin main || true
+            git push || true
+          fi
+
+      - name: Push IndexNow
+        run: python3 scripts/push_indexnow.py || true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
