@@ -1,24 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""HTTPS 证书自动巡检与自愈脚本（供 .github/workflows/cert-check.yml 调用）。
-
-流程：
-1. 连接 https://dcdc.kjpwr.com 读取真实证书，计算剩余有效天数；
-2. 调用 GitHub Pages API 检查 cname / https_enforced / https_certificate 状态；
-3. 发现证书未批准、剩余 < 15 天或未强制 HTTPS 时：
-   - 证书未批准/临近到期：重新 PUT Pages 自定义域以触发 GitHub 重新校验证书；
-   - 轮询等待证书变为 approved，然后开启 https_enforced；
-4. 若仍异常，则在仓库开/更新 Issue 告警（标签 cert-alert），由 GitHub 邮件通知。
-
-说明：GitHub Pages 对自定义域名的 Let's Encrypt 证书本身由 GitHub 自动续期（到期前约 30 天自动重签），
-本脚本只做巡检、补触发和告警，不手工续签。
-"""
+"""HTTPS 证书自动巡检与自愈脚本（供 .github/workflows/cert-check.yml 调用）。"""
 import json
 import os
 import socket
 import ssl
 import sys
 import time
+import traceback
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -81,10 +70,9 @@ def pages_state():
 
 
 def put_pages(attempts, debug):
-    """依次尝试多种 PUT payload，返回是否成功。"""
     for label, payload in attempts:
         st, d = gh("PUT", f"/repos/{REPO}/pages", payload)
-        msg = f"PUT pages({label}) -> {st} {str(d)[:240]}"
+        msg = f"PUT pages({label}) -> {st} {str(d)[:260]}"
         print(msg, flush=True)
         debug.append(msg)
         if st in (200, 204):
@@ -111,8 +99,8 @@ def upsert_issue(title, body):
     st, d = gh("GET", f"/repos/{REPO}/issues?state=open&labels=cert-alert&per_page=5")
     if st == 200 and isinstance(d, list) and d:
         num = d[0]["number"]
-        st2, _ = gh("POST", f"/repos/{REPO}/issues/{num}/comments", {"body": body})
-        print(f"issue #{num} comment -> {st2}")
+        st2, r2 = gh("POST", f"/repos/{REPO}/issues/{num}/comments", {"body": body})
+        print(f"issue #{num} comment -> {st2} {str(r2)[:120]}")
         return
     st2, d2 = gh("POST", f"/repos/{REPO}/issues", {"title": title, "body": body, "labels": ["cert-alert"]})
     print(f"create issue -> {st2} {str(d2)[:120]}")
@@ -122,7 +110,7 @@ def close_issue_if_any():
     st, d = gh("GET", f"/repos/{REPO}/issues?state=open&labels=cert-alert&per_page=5")
     if st == 200 and isinstance(d, list):
         for x in d:
-            st2, _ = gh("POST", f"/repos/{REPO}/issues/{x['number']}/comments", {"body": "✅ 自动巡检已恢复：证书有效且强制 HTTPS 开启，关闭告警。"})
+            st2, _ = gh("POST", f"/repos/{REPO}/issues/{x['number']}/comments", {"body": "自动巡检已恢复：证书有效且强制 HTTPS 开启，关闭告警。"})
             st3, _ = gh("PATCH", f"/repos/{REPO}/issues/{x['number']}", {"state": "closed", "state_reason": "completed"})
             print(f"close issue #{x['number']} comment={st2} patch={st3}")
 
@@ -149,14 +137,11 @@ def main():
         ok = False
         report.append(f"- Pages 证书状态异常：{ps.get('cert_state')}")
 
-    need_revalidate = (not ok)
-    need_enforce = (not ps.get("https_enforced"))
-
-    if need_revalidate:
+    if not ok:
         print("[3a] 证书未批准或临近到期，尝试触发 GitHub Pages 重新校验…")
         trigger_revalidate(debug)
         approved = False
-        for i in range(12):  # 最多等 3 分钟
+        for i in range(12):
             time.sleep(15)
             ps2 = pages_state()
             print(f"    poll#{i + 1}: cert_state={ps2.get('cert_state')} https_enforced={ps2.get('https_enforced')}")
@@ -164,12 +149,11 @@ def main():
                 approved = True
                 break
         if not approved:
-            ok = False
             report.append("- 触发重新校验后 3 分钟内证书仍未 approved（GitHub 侧签发可能排队，可稍后重试）")
         else:
-            ok = True if days >= ALERT_DAYS and any(v == HOST for _, v in san) else False
+            ok = (days >= ALERT_DAYS and any(v == HOST for _, v in san))
 
-    if ok and need_enforce:
+    if ok and not ps.get("https_enforced"):
         print("[3b] 证书已批准但未强制 HTTPS，尝试开启 https_enforced…")
         enable_enforced(debug)
         time.sleep(5)
@@ -199,4 +183,15 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except Exception:
+        tb = traceback.format_exc()
+        print(tb)
+        try:
+            upsert_issue(f"[cert-alert] {HOST} 证书巡检脚本异常", "巡检脚本未捕获异常：\n```\n" + tb + "\n```\n")
+        except Exception as e2:
+            print("failed to report traceback:", e2)
+        sys.exit(1)
