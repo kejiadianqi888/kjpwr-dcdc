@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
 
 from site_core import *  # noqa
-from site_core import (D, C, BASE, BRAND, BRAND_EN, PAGES, TIER_W, IMG_POOL, esc, reg,
+from site_core import (all_combos, D, C, BASE, BRAND, BRAND_EN, PAGES, TIER_W, IMG_POOL, esc, reg,
                        metrics, slug_of, name_zh, name_en, layout, banner_block, inquiry_block,
                        combo_json, fmt_a, wire_mm2, all_combos, V)
 from dcdc_extra_products import PAIRS, SCENES
@@ -305,14 +305,20 @@ def article_en(a, slug):
 
 
 def build_zh():
+    base_pairs = set(all_combos())
     for vin, vout in PAIRS:
+        if (vin, vout) in base_pairs:
+            continue
         product_zh(vin, vout)
     for a in ZH_ARTICLES:
         article_zh(a, a["slug"] in EN_ARTICLES)
 
 
 def build_en():
+    base_pairs = set(all_combos())
     for vin, vout in PAIRS:
+        if (vin, vout) in base_pairs:
+            continue
         product_en(vin, vout)
     for slug, a in EN_ARTICLES.items():
         article_en(a, slug)

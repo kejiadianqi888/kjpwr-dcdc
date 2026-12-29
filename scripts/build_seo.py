@@ -11,7 +11,8 @@ def build_seo():
     def chunk(lst, n):
         return [lst[i:i + n] for i in range(0, len(lst), n)] or [[]]
     idx_links = []
-    for i, c in enumerate(chunk(PAGES, 500), 1):
+    pages_non_product = [p for p in PAGES if p["kind"] != "product"]
+    for i, c in enumerate(chunk(pages_non_product, 500), 1):
         name = f"sitemap-all-{i}.xml"
         idx_links.append(name)
         xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(

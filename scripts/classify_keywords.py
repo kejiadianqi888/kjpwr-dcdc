@@ -12,9 +12,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "content"))
+sys.path.insert(0, str(ROOT / "scripts"))
 from dcdc_extra_products import PAIRS  # noqa
+from site_core import all_combos  # noqa
 
 PAIR_SET = set(PAIRS)
+BASE_PAIRS = set(all_combos())
 
 
 def detect_pair(kw):
@@ -65,6 +68,11 @@ def classify(row):
     if existing == "是":
         return dict(page_type="已有精准页", target=suggest, article="", status="已覆盖")
     pair = detect_pair(kw)
+    if pair and pair in BASE_PAIRS:
+        a, b = pair
+        direction = "step-up" if b > a else "step-down"
+        prefix = "/en/products/" if lang == "英文" else "/products/"
+        return dict(page_type="已有精准页", target=f"{prefix}dc{a}v-to-dc{b}v-{direction}/", article="", status="已覆盖")
     if pair and pair in PAIR_SET:
         a, b = pair
         direction = "step-up" if b > a else "step-down"
