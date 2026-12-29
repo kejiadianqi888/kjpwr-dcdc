@@ -6,8 +6,8 @@
 1. 连接 https://dcdc.kjpwr.com 读取真实证书，计算剩余有效天数；
 2. 调用 GitHub Pages API 检查 cname / https_enforced / https_certificate 状态；
 3. 发现证书未批准、剩余 < 15 天或未强制 HTTPS 时：
-   - 重新 PUT Pages 自定义域以触发 GitHub 重新校验证书；
-   - 轮询等待证书变为 approved，然后重新开启 https_enforced；
+   - 证书未批准/临近到期：重新 PUT Pages 自定义域以触发 GitHub 重新校验证书；
+   - 轮询等待证书变为 approved，然后开启 https_enforced；
 4. 若仍异常，则在仓库开/更新 Issue 告警（标签 cert-alert），由 GitHub 邮件通知。
 
 说明：GitHub Pages 对自定义域名的 Let's Encrypt 证书本身由 GitHub 自动续期（到期前约 30 天自动重签），
@@ -80,17 +80,31 @@ def pages_state():
     }
 
 
-def trigger_revalidate():
-    """重新 PUT Pages 以让 GitHub 重新校验证书；已强制 HTTPS 时先以 https_enforced=false 触发。"""
-    st, d = gh("PUT", f"/repos/{REPO}/pages", {"cname": HOST, "https_enforced": False, "build_type": "workflow"})
-    print(f"PUT pages(trigger) -> {st} {str(d)[:160]}")
-    return st in (200, 204)
+def put_pages(attempts, debug):
+    """依次尝试多种 PUT payload，返回是否成功。"""
+    for label, payload in attempts:
+        st, d = gh("PUT", f"/repos/{REPO}/pages", payload)
+        msg = f"PUT pages({label}) -> {st} {str(d)[:240]}"
+        print(msg, flush=True)
+        debug.append(msg)
+        if st in (200, 204):
+            return True
+    return False
 
 
-def enable_enforced():
-    st, d = gh("PUT", f"/repos/{REPO}/pages", {"cname": HOST, "https_enforced": True, "build_type": "workflow"})
-    print(f"PUT pages(https_enforced=true) -> {st} {str(d)[:160]}")
-    return st in (200, 204)
+def trigger_revalidate(debug):
+    return put_pages([
+        ("revalidate:cname+build_type", {"cname": HOST, "build_type": "workflow"}),
+        ("revalidate:cname", {"cname": HOST}),
+    ], debug)
+
+
+def enable_enforced(debug):
+    return put_pages([
+        ("https_enforced:minimal", {"https_enforced": True}),
+        ("https_enforced:cname", {"cname": HOST, "https_enforced": True}),
+        ("https_enforced:cname+build_type", {"cname": HOST, "https_enforced": True, "build_type": "workflow"}),
+    ], debug)
 
 
 def upsert_issue(title, body):
@@ -104,9 +118,19 @@ def upsert_issue(title, body):
     print(f"create issue -> {st2} {str(d2)[:120]}")
 
 
+def close_issue_if_any():
+    st, d = gh("GET", f"/repos/{REPO}/issues?state=open&labels=cert-alert&per_page=5")
+    if st == 200 and isinstance(d, list):
+        for x in d:
+            st2, _ = gh("POST", f"/repos/{REPO}/issues/{x['number']}/comments", {"body": "✅ 自动巡检已恢复：证书有效且强制 HTTPS 开启，关闭告警。"})
+            st3, _ = gh("PATCH", f"/repos/{REPO}/issues/{x['number']}", {"state": "closed", "state_reason": "completed"})
+            print(f"close issue #{x['number']} comment={st2} patch={st3}")
+
+
 def main():
     ok = True
     report = []
+    debug = []
     days, not_after, san = cert_days_left()
     print(f"[1] 实时证书到期: {not_after}，剩余 {days} 天，SAN={san}")
     if days < ALERT_DAYS:
@@ -125,9 +149,12 @@ def main():
         ok = False
         report.append(f"- Pages 证书状态异常：{ps.get('cert_state')}")
 
-    if not ok or not ps.get("https_enforced"):
-        print("[3] 检测到异常，尝试触发 GitHub Pages 重新校验证书…")
-        trigger_revalidate()
+    need_revalidate = (not ok)
+    need_enforce = (not ps.get("https_enforced"))
+
+    if need_revalidate:
+        print("[3a] 证书未批准或临近到期，尝试触发 GitHub Pages 重新校验…")
+        trigger_revalidate(debug)
         approved = False
         for i in range(12):  # 最多等 3 分钟
             time.sleep(15)
@@ -136,25 +163,25 @@ def main():
             if ps2.get("cert_state") == "approved":
                 approved = True
                 break
-        if approved:
-            p = pages_state()
-            if not p.get("https_enforced"):
-                enable_enforced()
-            time.sleep(5)
-            ps3 = pages_state()
-            print("[4] 触发后状态:", json.dumps(ps3, ensure_ascii=False))
-            if ps3.get("https_enforced") and ps3.get("cert_state") == "approved" and days >= ALERT_DAYS:
-                print("自愈成功：证书 approved 且已强制 HTTPS")
-                ok = True
-            else:
-                ok = False
-                report.append(f"- 触发后仍未完全恢复：{ps3}")
-        else:
+        if not approved:
             ok = False
             report.append("- 触发重新校验后 3 分钟内证书仍未 approved（GitHub 侧签发可能排队，可稍后重试）")
+        else:
+            ok = True if days >= ALERT_DAYS and any(v == HOST for _, v in san) else False
+
+    if ok and need_enforce:
+        print("[3b] 证书已批准但未强制 HTTPS，尝试开启 https_enforced…")
+        enable_enforced(debug)
+        time.sleep(5)
+        ps3 = pages_state()
+        print("[4] 触发后状态:", json.dumps(ps3, ensure_ascii=False))
+        if not ps3.get("https_enforced"):
+            ok = False
+            report.append(f"- 证书已 approved 但 https_enforced 开启失败：{ps3}")
 
     if ok:
         print("CERT_OK: 证书有效，HTTPS 强制开启")
+        close_issue_if_any()
         return 0
 
     body = (
@@ -163,6 +190,7 @@ def main():
         + f"\n\n- Pages 状态：`{json.dumps(ps, ensure_ascii=False)}`\n"
         + f"- 实时证书到期：{not_after}（剩余 {days} 天）\n"
         + f"- 检查时间(UTC)：{datetime.now(timezone.utc).isoformat()}\n\n"
+        + "API 调试：\n```\n" + "\n".join(debug) + "\n```\n\n"
         + "GitHub Pages 对自定义域证书会自动续期，通常下次巡检前恢复；若持续异常，请检查西部数码 DNS 中 `dcdc` 的 CNAME 是否仍指向 `kejiadianqi888.github.io`。\n"
     )
     upsert_issue(f"[cert-alert] {HOST} HTTPS 证书巡检异常（剩余 {days} 天）", body)
