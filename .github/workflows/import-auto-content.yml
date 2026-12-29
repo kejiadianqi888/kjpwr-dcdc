@@ -17,10 +17,10 @@ jobs:
       - name: Download auto content files
         run: |
           mkdir -p data content
-          curl -fsSL "https://aka.doubaocdn.com/s/9GOm7km9pI" -o data/auto_content.json
-          curl -fsSL "https://aka.doubaocdn.com/s/2MTd4APk8R" -o data/auto_expanded_keywords.csv
-          curl -fsSL "https://aka.doubaocdn.com/s/xVwhHLVLb3" -o data/auto_expand_state.json
-          curl -fsSL "https://aka.doubaocdn.com/s/6GXmHdihY7" -o content/auto_article_bank.json
+          curl -fsSL "https://aka.doubaocdn.com/s/x8i1TGcMCR" -o data/auto_content.json
+          curl -fsSL "https://aka.doubaocdn.com/s/VIYPVVRumV" -o data/auto_expanded_keywords.csv
+          curl -fsSL "https://aka.doubaocdn.com/s/X9vkBkKZDz" -o data/auto_expand_state.json
+          curl -fsSL "https://aka.doubaocdn.com/s/pI4DX5qyUm" -o content/auto_article_bank.json
       - name: Commit imported files
         run: |
           git config user.name "kjpwr-bot"
@@ -29,6 +29,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "chore: import auto expanded content and keyword map"
+            git commit -m "fix: update auto expanded content with unique article slug"
             git push
           fi
