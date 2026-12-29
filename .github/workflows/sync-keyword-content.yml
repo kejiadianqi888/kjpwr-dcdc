@@ -1,0 +1,95 @@
+name: sync-keyword-content
+
+on:
+  push:
+    paths:
+      - ".github/workflows/sync-keyword-content.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download updated content and scripts
+        run: |
+          python3 - <<'PY'
+          import urllib.request, os
+          files = {
+            'README.md': 'https://aka.doubaocdn.com/s/MjQzVxyyMF',
+            'content/dcdc_extra_products.py': 'https://aka.doubaocdn.com/s/hGNxRy1U5a',
+            'content/dcdc_seo_zh.py': 'https://aka.doubaocdn.com/s/UHrvWArYbT',
+            'content/dcdc_seo_en.py': 'https://aka.doubaocdn.com/s/zl3oDqySNI',
+            'scripts/build.py': 'https://aka.doubaocdn.com/s/VmQerbYi2Q',
+            'scripts/build_en.py': 'https://aka.doubaocdn.com/s/UaYZ7IsXB0',
+            'scripts/build_zh.py': 'https://aka.doubaocdn.com/s/mSua9UafOg',
+            'scripts/build_seo.py': 'https://aka.doubaocdn.com/s/bIEzZ59fFs',
+            'scripts/site_core.py': 'https://aka.doubaocdn.com/s/N0t7rXaGte',
+            'scripts/build_seo_content.py': 'https://aka.doubaocdn.com/s/1VFD7JEBam',
+            'scripts/classify_keywords.py': 'https://aka.doubaocdn.com/s/uI2AnGI2VX',
+          }
+          for path, url in files.items():
+              os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+              urllib.request.urlretrieve(url, path)
+              print('downloaded', path, os.path.getsize(path))
+          PY
+
+      - name: Commit content update and remove sync workflow
+        run: |
+          git config user.name "kjpwr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add README.md content/dcdc_extra_products.py content/dcdc_seo_zh.py content/dcdc_seo_en.py scripts/build.py scripts/build_en.py scripts/build_zh.py scripts/build_seo.py scripts/site_core.py scripts/build_seo_content.py scripts/classify_keywords.py
+          git rm .github/workflows/sync-keyword-content.yml
+          git commit -m "feat: add keyword-driven DC-DC products and SEO articles"
+          git pull --rebase origin main || true
+          git push
+
+      - name: Fetch images and assets
+        run: python3 scripts/fetch_images.py || true
+
+      - name: Build static site
+        run: python3 scripts/build.py
+
+      - name: SEO audit
+        run: python3 scripts/seo_audit.py || true
+
+      - name: Write Bing site verification file
+        run: |
+          printf '%s\n' '<?xml version="1.0"?>' '<users>' '\t<user>982ADB8511C7817E0683A0265B7D82A5</user>' '</users>' > dist/BingSiteAuth.xml
+
+      - name: Push IndexNow
+        run: python3 scripts/push_indexnow.py || true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
