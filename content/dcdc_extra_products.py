@@ -44,3 +44,27 @@ SCENES = {
     (48, 60): "48V 通信/工业母线升 60V 设备与测试电源",
     (6, 12): "6V 电池/太阳能板升 12V 蓄电池充电与 12V 设备供电",
 }
+
+
+
+# ---- 自动扩词追加的产品组合（data/auto_content.json 由 scripts/auto_expand_publish.py 写入）----
+import base64 as _b64
+import gzip as _gzip
+import json as _json
+from pathlib import Path as _Path
+_ROOT_AUTO = _Path(__file__).resolve().parent.parent / "data"
+_AUTO_DATA = {}
+try:
+    if (_ROOT_AUTO / "auto_content.json").exists():
+        _AUTO_DATA = _json.loads((_ROOT_AUTO / "auto_content.json").read_text(encoding="utf-8"))
+    elif (_ROOT_AUTO / "auto_content.json.gz.b64").exists():
+        _AUTO_DATA = _json.loads(_gzip.decompress(_b64.b64decode((_ROOT_AUTO / "auto_content.json.gz.b64").read_text(encoding="ascii").strip())).decode("utf-8"))
+except Exception:
+    _AUTO_DATA = {}
+for _p in _AUTO_DATA.get("products", []):
+    try:
+        _pair = (int(_p["vin"]), int(_p["vout"]))
+        if _pair not in PAIRS:
+            PAIRS.append(_pair)
+    except Exception:
+        pass
