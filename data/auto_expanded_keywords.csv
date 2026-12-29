@@ -479,12 +479,12 @@
 478,144V to 12V converter manufacturer,英文,电压转换词,144V转12Vstep-down,规格组合词,产品选型,自动扩词（产品电压组合）,1,144V转12V,/en/products/dc144v-to-dc12v-step-down/,是,高,新增产品页,已发布
 479,144V to 12V converter selection,英文,电压转换词,144V转12Vstep-down,规格组合词,产品选型,自动扩词（产品电压组合）,1,144V转12V,/en/products/dc144v-to-dc12v-step-down/,是,高,新增产品页,已发布
 480,144V to 12V DC power supply,英文,电压转换词,144V转12Vstep-down,规格组合词,产品选型,自动扩词（产品电压组合）,1,144V转12V,/en/products/dc144v-to-dc12v-step-down/,是,高,新增产品页,已发布
-481,DC-DC电源怎么选型,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-482,直流变换器选型,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-483,直流电源模块选型,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-484,DC/DC电源选型指南,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-485,升压器和降压器怎么选,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-486,dc-dc converter selection,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
+481,DC-DC电源怎么选型,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+482,直流变换器选型,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+483,直流电源模块选型,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+484,DC/DC电源选型指南,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+485,升压器和降压器怎么选,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+486,dc-dc converter selection,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源怎么选型,/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
 487,48V转12V电源怎么选,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,48V转12V电源怎么选,/tech/48v-to-12v-power-supply-guide/,是,高,新增文章页,已发布
 488,48V转12V直流电源,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,48V转12V电源怎么选,/tech/48v-to-12v-power-supply-guide/,是,高,新增文章页,已发布
 489,48v转12v降压器,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,48V转12V电源怎么选,/tech/48v-to-12v-power-supply-guide/,是,高,新增文章页,已发布
@@ -501,13 +501,13 @@
 500,DC-DC电源OEM,中文,技术选型词/行业应用词,采购与定制,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源定制,/tech/dcdc-custom-odm-oem/,是,高,新增文章页,已发布
 501,直流电源模块定制厂家,中文,技术选型词/行业应用词,采购与定制,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源定制,/tech/dcdc-custom-odm-oem/,是,高,新增文章页,已发布
 502,custom dc-dc converter,中文,技术选型词/行业应用词,采购与定制,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源定制,/tech/dcdc-custom-odm-oem/,是,高,新增文章页,已发布
-503,how to select a DC-DC converter,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-504,DC-DC converter selection guide,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-505,DC DC converter sizing,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-506,step-up or step-down converter,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-507,DC-DC power supply selection,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-selection-guide/,是,高,新增文章页,已发布
-508,DC-DC ripple and noise,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
-509,how to measure DC-DC ripple,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
-510,DC-DC EMC troubleshooting,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
-511,DC-DC output filter design,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
-512,switching power supply ripple measurement,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+503,DC-DC ripple and noise,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+504,how to measure DC-DC ripple,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+505,DC-DC EMC troubleshooting,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+506,DC-DC output filter design,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+507,switching power supply ripple measurement,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+508,how to select a DC-DC converter,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+509,DC-DC converter selection guide,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+510,DC DC converter sizing,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+511,step-up or step-down converter,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+512,DC-DC power supply selection,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布

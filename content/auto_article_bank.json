@@ -1,7 +1,7 @@
 {
  "zh": [
   {
-   "slug": "dcdc-selection-guide",
+   "slug": "dcdc-converter-selection-checklist",
    "cat": "选型指南",
    "date": "2026-12-30",
    "title": "DC-DC电源怎么选型：七步法、电流核算与拓扑选择清单",
@@ -344,7 +344,7 @@
     ],
     [
      "DC-DC电源选型七步法",
-     "/tech/dcdc-selection-guide/"
+     "/tech/dcdc-converter-selection-checklist/"
     ],
     [
      "电力直流屏、变电站、铁路与船舶 DC-DC",
@@ -518,7 +518,7 @@
     ],
     [
      "DC-DC电源选型七步法",
-     "/tech/dcdc-selection-guide/"
+     "/tech/dcdc-converter-selection-checklist/"
     ]
    ]
   },
@@ -669,7 +669,7 @@
    "related": [
     [
      "DC-DC电源选型七步法",
-     "/tech/dcdc-selection-guide/"
+     "/tech/dcdc-converter-selection-checklist/"
     ],
     [
      "DC-DC保护电路设计",
@@ -687,7 +687,171 @@
   }
  ],
  "en": {
-  "dcdc-selection-guide": {
+  "dcdc-ripple-noise-emc": {
+   "cat": "EMC and Testing",
+   "date": "2026-12-30",
+   "title": "DC-DC Ripple, Noise and EMC: How to Measure, Filter and Fix Layout",
+   "desc": "A practical guide to DC-DC output ripple and switching noise: how to measure with an oscilloscope, where ripple and spikes come from, output LC filtering, PCB layout and EMC troubleshooting order.",
+   "primary": "DC-DC ripple and noise",
+   "keywords": [
+    "DC-DC ripple and noise",
+    "how to measure DC-DC ripple",
+    "DC-DC EMC troubleshooting",
+    "DC-DC output filter design",
+    "switching power supply ripple measurement"
+   ],
+   "answer": "Measure DC-DC ripple with a 20MHz bandwidth limit, a ground spring probe tip directly across the output capacitor, and no long ground lead. Reduce ripple with low-ESR output capacitors plus a damped LC post-filter; fix high-frequency spikes through layout, minimum power-loop area and snubbers rather than adding more capacitors.",
+   "sections": [
+    {
+     "h": "1. Ripple, switching noise and spikes are different",
+     "p": [
+      "Ripple is the periodic voltage variation at the switching frequency, set by inductor ripple current and output capacitor ESR and capacitance. Switching noise is the high-frequency ringing at the switching transition, caused by power-loop parasitic inductance, switch output capacitance and diode reverse recovery. Random spikes can also come from load steps, probe ground loops or external common-mode interference.",
+      "Measure with a 20MHz bandwidth limit first to see the converter's own ripple. Widen the bandwidth only after checking that the probe technique is clean; otherwise the oscilloscope will show the probe loop's pickup rather than the converter output."
+     ],
+     "list": [
+      "Low-frequency ripple: at the switching frequency, set by capacitor and inductor",
+      "High-frequency ringing: tens to hundreds of MHz from switching loop parasitics",
+      "Common-mode noise: coupled through Y capacitors, transformer and ground",
+      "Measurement artifact: long ground lead forms a loop and picks up switching flux"
+     ]
+    },
+    {
+     "h": "2. A ripple measurement that holds up",
+     "p": [
+      "Set the channel to AC coupling with 1M or 50 ohm input as the probe requires, enable the 20MHz bandwidth limit, replace the crocodile ground lead with a ground spring, and touch the probe tip and ground spring directly across the output capacitor pads or output terminals. Keep the measurement point close to the load. Record input voltage, load current, switching frequency, peak-to-peak ripple, bandwidth and probe location.",
+      "Test at no load, half load and full load, and at minimum and maximum input. Use a current probe for load-step tests so voltage droop and recovery can be aligned with the current edge. A typical limit is 1% of output voltage or 100mV peak-to-peak, whichever is greater."
+     ],
+     "table": {
+      "head": [
+       "Setting",
+       "Value",
+       "Purpose"
+      ],
+      "rows": [
+       [
+        "Bandwidth limit",
+        "20MHz",
+        "Remove space noise, measure converter ripple"
+       ],
+       [
+        "Probe",
+        "Ground spring across output capacitor",
+        "Minimize loop area"
+       ],
+       [
+        "Input",
+        "Minimum and rated input",
+        "Cover maximum current and duty cycle"
+       ],
+       [
+        "Load",
+        "No load, 50%, 100%",
+        "Check ripple across load range"
+       ],
+       [
+        "Load step",
+        "Current probe synchronized",
+        "Check droop, overshoot and recovery"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "3. Reducing output ripple",
+     "p": [
+      "Start with the output capacitor bank. Electrolytics provide bulk capacitance but have higher ESR and ESL. Ceramic capacitors have low ESR, but their effective capacitance drops under DC bias and temperature, so check the actual value at the operating point. A common arrangement is bulk electrolytic capacitors plus ceramic capacitors close to the output terminals, while watching the anti-resonance between different capacitor values.",
+      "Next consider a second-stage LC filter. For a 5A, 100kHz converter with 100mV ripple, a 2.2uH inductor and 100uF capacitor give a cutoff near 10.7kHz and roughly 40dB attenuation at 100kHz. That is enough to bring ripple down by 14dB or more, but the extra LC changes loop gain and output impedance, so verify load-step response and stability before adding it.",
+      "For high-frequency spikes, a small RC snubber (for example 10 ohm plus 1nF) at the output, several 100nF ceramics, and a short low-impedance ground return are often more effective than adding more bulk capacitance. Check capacitor voltage rating, ripple-current rating and balancing for high-voltage outputs."
+     ],
+     "list": [
+      "Combine bulk electrolytic and low-ESR ceramic capacitors",
+      "Add a damped LC post-filter and verify loop stability",
+      "Use small RC snubbers and high-frequency decoupling for spikes",
+      "Account for DC-bias capacitance loss in MLCCs"
+     ]
+    },
+    {
+     "h": "4. Input side and PCB layout",
+     "p": [
+      "Input current in a buck or boost stage is pulsed. The loop formed by the input capacitor, switch and freewheeling diode or synchronous rectifier carries high di/dt, so keep it short, wide and closed. Place the input capacitor right next to the switches, keep the feedback trace away from the inductor and switch node, and separate noisy power ground from analog ground before a single-point connection.",
+      "Switch-node copper area trades thermal performance against radiation. Use enough copper for current and heat, but not a large antenna. Tune the gate resistor for switching speed versus ringing, and use an RC or RCD snubber only after checking losses; a snubber that fixes EMC but adds 10W of heat is not a fix."
+     ],
+     "list": [
+      "Keep the power loop short, wide and tight",
+      "Place input capacitors next to switches",
+      "Route feedback away from inductor and switch node",
+      "Use snubbing selectively and recheck efficiency"
+     ]
+    },
+    {
+     "h": "5. Conducted and radiated EMC troubleshooting order",
+     "p": [
+      "For conducted emissions below about 5MHz, differential-mode noise responds to input differential inductors and X capacitors. Above 5MHz, common-mode noise often dominates, so adjust Y capacitors, common-mode chokes and transformer shielding. Radiated emissions usually involve the switch node, heatsink or cables; first identify whether the cable or the converter is the antenna, then change layout, grounding or add a ferrite.",
+      "Fix in this order: verify the test setup and load, inspect the input filter and layout, tune switching edges and snubbers, then consider shielding. After every change, re-measure full-load efficiency, temperature rise and ripple so an EMC fix does not create a thermal or stability problem."
+     ],
+     "list": [
+      "Conducted low band: differential inductor, X capacitor",
+      "Conducted high band: common-mode choke, Y capacitor, transformer shield",
+      "Radiated: switch-node snubber, heatsink grounding, cable ferrite",
+      "Re-test efficiency, temperature rise and ripple after each change"
+     ]
+    },
+    {
+     "h": "6. Acceptance criteria and common mistakes",
+     "p": [
+      "Do not write only low ripple in a specification. State bandwidth, probe method, input voltage, load percentage, measurement point and limit. For example: 24V input, 12V/10A output, full load, 20MHz bandwidth limit, peak-to-peak at output terminals below 120mV, and output overshoot below 5% with recovery within 1ms during a 50%-100% load step.",
+      "Common mistakes: measuring with a crocodile ground lead, accepting no-load ripple as full-load performance, adding capacitors without fixing layout, ignoring DC-bias capacitance loss, and using a large snubber resistor that overheats or tanks full-load efficiency."
+     ],
+     "list": [
+      "Specify bandwidth, probe method, input, load and limit",
+      "Test no-load, half, full and load steps",
+      "Fix power loop and grounding before adding capacitors",
+      "Re-check efficiency, temperature and protection after EMC changes"
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Why is my measured ripple much higher than the datasheet?",
+     "Check for a long ground lead, confirm the 20MHz bandwidth limit, probe directly across the output capacitor, and match input and load conditions."
+    ],
+    [
+     "Will an LC output filter always reduce ripple?",
+     "It reduces switching-frequency ripple, but it changes loop stability and output impedance; verify load-step response and stability on a prototype."
+    ],
+    [
+     "How should a ripple limit be written?",
+     "State bandwidth, probe method, input voltage, load point, measurement location and peak-to-peak limit, usually 1% of output or 100mV, whichever is greater."
+    ],
+    [
+     "Where should EMC remediation start?",
+     "Check the test setup and input filter first, then the power-loop layout and grounding, then switching speed and snubbers, and only then shielding."
+    ],
+    [
+     "Do more ceramic capacitors always mean lower ripple?",
+     "No. MLCC capacitance drops under DC bias and mixed values can create parallel resonances that amplify noise at some frequencies."
+    ]
+   ],
+   "related": [
+    [
+     "DC-DC inductors, capacitors, ICs and PCB design",
+     "/en/tech/dcdc-components-pcb-repair/"
+    ],
+    [
+     "Protection circuit design",
+     "/en/tech/dcdc-protection-circuits-demand/"
+    ],
+    [
+     "Design, test and acceptance",
+     "/en/tech/dcdc-design-test-acceptance-demand/"
+    ],
+    [
+     "DC-DC converter selection guide",
+     "/en/tech/dcdc-selection-guide/"
+    ]
+   ]
+  },
+  "dcdc-converter-selection-checklist": {
    "cat": "Selection Guide",
    "date": "2026-12-30",
    "title": "How to Select a DC-DC Converter: 7 Steps, Current Math and Topology Checklist",
@@ -872,171 +1036,8 @@
      "Design, test and acceptance",
      "/en/tech/dcdc-design-test-acceptance-demand/"
     ]
-   ]
-  },
-  "dcdc-ripple-noise-emc": {
-   "cat": "EMC and Testing",
-   "date": "2026-12-30",
-   "title": "DC-DC Ripple, Noise and EMC: How to Measure, Filter and Fix Layout",
-   "desc": "A practical guide to DC-DC output ripple and switching noise: how to measure with an oscilloscope, where ripple and spikes come from, output LC filtering, PCB layout and EMC troubleshooting order.",
-   "primary": "DC-DC ripple and noise",
-   "keywords": [
-    "DC-DC ripple and noise",
-    "how to measure DC-DC ripple",
-    "DC-DC EMC troubleshooting",
-    "DC-DC output filter design",
-    "switching power supply ripple measurement"
    ],
-   "answer": "Measure DC-DC ripple with a 20MHz bandwidth limit, a ground spring probe tip directly across the output capacitor, and no long ground lead. Reduce ripple with low-ESR output capacitors plus a damped LC post-filter; fix high-frequency spikes through layout, minimum power-loop area and snubbers rather than adding more capacitors.",
-   "sections": [
-    {
-     "h": "1. Ripple, switching noise and spikes are different",
-     "p": [
-      "Ripple is the periodic voltage variation at the switching frequency, set by inductor ripple current and output capacitor ESR and capacitance. Switching noise is the high-frequency ringing at the switching transition, caused by power-loop parasitic inductance, switch output capacitance and diode reverse recovery. Random spikes can also come from load steps, probe ground loops or external common-mode interference.",
-      "Measure with a 20MHz bandwidth limit first to see the converter's own ripple. Widen the bandwidth only after checking that the probe technique is clean; otherwise the oscilloscope will show the probe loop's pickup rather than the converter output."
-     ],
-     "list": [
-      "Low-frequency ripple: at the switching frequency, set by capacitor and inductor",
-      "High-frequency ringing: tens to hundreds of MHz from switching loop parasitics",
-      "Common-mode noise: coupled through Y capacitors, transformer and ground",
-      "Measurement artifact: long ground lead forms a loop and picks up switching flux"
-     ]
-    },
-    {
-     "h": "2. A ripple measurement that holds up",
-     "p": [
-      "Set the channel to AC coupling with 1M or 50 ohm input as the probe requires, enable the 20MHz bandwidth limit, replace the crocodile ground lead with a ground spring, and touch the probe tip and ground spring directly across the output capacitor pads or output terminals. Keep the measurement point close to the load. Record input voltage, load current, switching frequency, peak-to-peak ripple, bandwidth and probe location.",
-      "Test at no load, half load and full load, and at minimum and maximum input. Use a current probe for load-step tests so voltage droop and recovery can be aligned with the current edge. A typical limit is 1% of output voltage or 100mV peak-to-peak, whichever is greater."
-     ],
-     "table": {
-      "head": [
-       "Setting",
-       "Value",
-       "Purpose"
-      ],
-      "rows": [
-       [
-        "Bandwidth limit",
-        "20MHz",
-        "Remove space noise, measure converter ripple"
-       ],
-       [
-        "Probe",
-        "Ground spring across output capacitor",
-        "Minimize loop area"
-       ],
-       [
-        "Input",
-        "Minimum and rated input",
-        "Cover maximum current and duty cycle"
-       ],
-       [
-        "Load",
-        "No load, 50%, 100%",
-        "Check ripple across load range"
-       ],
-       [
-        "Load step",
-        "Current probe synchronized",
-        "Check droop, overshoot and recovery"
-       ]
-      ]
-     }
-    },
-    {
-     "h": "3. Reducing output ripple",
-     "p": [
-      "Start with the output capacitor bank. Electrolytics provide bulk capacitance but have higher ESR and ESL. Ceramic capacitors have low ESR, but their effective capacitance drops under DC bias and temperature, so check the actual value at the operating point. A common arrangement is bulk electrolytic capacitors plus ceramic capacitors close to the output terminals, while watching the anti-resonance between different capacitor values.",
-      "Next consider a second-stage LC filter. For a 5A, 100kHz converter with 100mV ripple, a 2.2uH inductor and 100uF capacitor give a cutoff near 10.7kHz and roughly 40dB attenuation at 100kHz. That is enough to bring ripple down by 14dB or more, but the extra LC changes loop gain and output impedance, so verify load-step response and stability before adding it.",
-      "For high-frequency spikes, a small RC snubber (for example 10 ohm plus 1nF) at the output, several 100nF ceramics, and a short low-impedance ground return are often more effective than adding more bulk capacitance. Check capacitor voltage rating, ripple-current rating and balancing for high-voltage outputs."
-     ],
-     "list": [
-      "Combine bulk electrolytic and low-ESR ceramic capacitors",
-      "Add a damped LC post-filter and verify loop stability",
-      "Use small RC snubbers and high-frequency decoupling for spikes",
-      "Account for DC-bias capacitance loss in MLCCs"
-     ]
-    },
-    {
-     "h": "4. Input side and PCB layout",
-     "p": [
-      "Input current in a buck or boost stage is pulsed. The loop formed by the input capacitor, switch and freewheeling diode or synchronous rectifier carries high di/dt, so keep it short, wide and closed. Place the input capacitor right next to the switches, keep the feedback trace away from the inductor and switch node, and separate noisy power ground from analog ground before a single-point connection.",
-      "Switch-node copper area trades thermal performance against radiation. Use enough copper for current and heat, but not a large antenna. Tune the gate resistor for switching speed versus ringing, and use an RC or RCD snubber only after checking losses; a snubber that fixes EMC but adds 10W of heat is not a fix."
-     ],
-     "list": [
-      "Keep the power loop short, wide and tight",
-      "Place input capacitors next to switches",
-      "Route feedback away from inductor and switch node",
-      "Use snubbing selectively and recheck efficiency"
-     ]
-    },
-    {
-     "h": "5. Conducted and radiated EMC troubleshooting order",
-     "p": [
-      "For conducted emissions below about 5MHz, differential-mode noise responds to input differential inductors and X capacitors. Above 5MHz, common-mode noise often dominates, so adjust Y capacitors, common-mode chokes and transformer shielding. Radiated emissions usually involve the switch node, heatsink or cables; first identify whether the cable or the converter is the antenna, then change layout, grounding or add a ferrite.",
-      "Fix in this order: verify the test setup and load, inspect the input filter and layout, tune switching edges and snubbers, then consider shielding. After every change, re-measure full-load efficiency, temperature rise and ripple so an EMC fix does not create a thermal or stability problem."
-     ],
-     "list": [
-      "Conducted low band: differential inductor, X capacitor",
-      "Conducted high band: common-mode choke, Y capacitor, transformer shield",
-      "Radiated: switch-node snubber, heatsink grounding, cable ferrite",
-      "Re-test efficiency, temperature rise and ripple after each change"
-     ]
-    },
-    {
-     "h": "6. Acceptance criteria and common mistakes",
-     "p": [
-      "Do not write only low ripple in a specification. State bandwidth, probe method, input voltage, load percentage, measurement point and limit. For example: 24V input, 12V/10A output, full load, 20MHz bandwidth limit, peak-to-peak at output terminals below 120mV, and output overshoot below 5% with recovery within 1ms during a 50%-100% load step.",
-      "Common mistakes: measuring with a crocodile ground lead, accepting no-load ripple as full-load performance, adding capacitors without fixing layout, ignoring DC-bias capacitance loss, and using a large snubber resistor that overheats or tanks full-load efficiency."
-     ],
-     "list": [
-      "Specify bandwidth, probe method, input, load and limit",
-      "Test no-load, half, full and load steps",
-      "Fix power loop and grounding before adding capacitors",
-      "Re-check efficiency, temperature and protection after EMC changes"
-     ]
-    }
-   ],
-   "faq": [
-    [
-     "Why is my measured ripple much higher than the datasheet?",
-     "Check for a long ground lead, confirm the 20MHz bandwidth limit, probe directly across the output capacitor, and match input and load conditions."
-    ],
-    [
-     "Will an LC output filter always reduce ripple?",
-     "It reduces switching-frequency ripple, but it changes loop stability and output impedance; verify load-step response and stability on a prototype."
-    ],
-    [
-     "How should a ripple limit be written?",
-     "State bandwidth, probe method, input voltage, load point, measurement location and peak-to-peak limit, usually 1% of output or 100mV, whichever is greater."
-    ],
-    [
-     "Where should EMC remediation start?",
-     "Check the test setup and input filter first, then the power-loop layout and grounding, then switching speed and snubbers, and only then shielding."
-    ],
-    [
-     "Do more ceramic capacitors always mean lower ripple?",
-     "No. MLCC capacitance drops under DC bias and mixed values can create parallel resonances that amplify noise at some frequencies."
-    ]
-   ],
-   "related": [
-    [
-     "DC-DC inductors, capacitors, ICs and PCB design",
-     "/en/tech/dcdc-components-pcb-repair/"
-    ],
-    [
-     "Protection circuit design",
-     "/en/tech/dcdc-protection-circuits-demand/"
-    ],
-    [
-     "Design, test and acceptance",
-     "/en/tech/dcdc-design-test-acceptance-demand/"
-    ],
-    [
-     "DC-DC converter selection guide",
-     "/en/tech/dcdc-selection-guide/"
-    ]
-   ]
+   "slug": "dcdc-converter-selection-checklist"
   }
  }
 }
