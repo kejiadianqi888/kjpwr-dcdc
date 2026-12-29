@@ -7,6 +7,7 @@ import build_zh as Z
 import build_en as E
 import build_seo as S
 import build_seo_content as X
+import auto_articles as A
 
 
 def main():
@@ -26,6 +27,7 @@ def main():
     Z.build_apps()
     Z.build_tech()
     X.build_zh()
+    A.run_zh()
     Z.build_news()
     Z.build_cases()
     Z.build_faq()
@@ -43,8 +45,10 @@ def main():
     E.build_en_apps()
     E.build_en_tech()
     X.build_en()
+    A.run_en()
     E.build_en_misc()
     S.build_seo()
+    A.post_seo()
     for name in ("img", "assets"):
         src = ROOT / name
         if src.exists():
