@@ -1,0 +1,167 @@
+{
+ "published_products": [
+  {
+   "vin": 12,
+   "vout": 9,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 12,
+   "vout": 19,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 19,
+   "vout": 12,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 19,
+   "vout": 24,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 24,
+   "vout": 9,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 24,
+   "vout": 19,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 24,
+   "vout": 30,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 24,
+   "vout": 42,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 36,
+   "vout": 12,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 36,
+   "vout": 5,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 48,
+   "vout": 9,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 48,
+   "vout": 15,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 48,
+   "vout": 19,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 48,
+   "vout": 36,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 60,
+   "vout": 5,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 84,
+   "vout": 12,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 84,
+   "vout": 24,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 96,
+   "vout": 5,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 120,
+   "vout": 24,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 120,
+   "vout": 48,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 220,
+   "vout": 19,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 80,
+   "vout": 12,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 90,
+   "vout": 12,
+   "date": "2026-12-30"
+  },
+  {
+   "vin": 144,
+   "vout": 12,
+   "date": "2026-12-30"
+  }
+ ],
+ "published_zh_articles": [
+  {
+   "slug": "dcdc-selection-guide",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "48v-to-12v-power-supply-guide",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dcdc-ripple-noise-emc",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dcdc-custom-odm-oem",
+   "date": "2026-12-30"
+  }
+ ],
+ "published_en_articles": [
+  {
+   "slug": "dcdc-selection-guide",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dcdc-ripple-noise-emc",
+   "date": "2026-12-30"
+  }
+ ],
+ "runs": [
+  {
+   "date": "2026-12-30",
+   "products": 24,
+   "zh": 4,
+   "en": 2
+  },
+  {
+   "date": "2026-12-30",
+   "products": 0,
+   "zh": 0,
+   "en": 0
+  }
+ ],
+ "last_run": "2026-12-30"
+}
