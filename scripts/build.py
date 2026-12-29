@@ -1,0 +1,56 @@
+# -*- coding: utf-8 -*-
+"""kjpwr.com 静态站构建入口：python3 scripts/build.py"""
+import shutil
+from site_core import OUT, ROOT, PAGES, V
+from site_core import all_combos
+import build_zh as Z
+import build_en as E
+import build_seo as S
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    PAGES.clear()
+    Z.build_home()
+    Z.build_products()
+    Z.build_direction_hub(True)
+    Z.build_direction_hub(False)
+    Z.build_power_tiers()
+    for a, b in all_combos():
+        Z.combo_zh(a, b)
+    Z.build_matrix()
+    Z.build_selector()
+    Z.build_apps()
+    Z.build_tech()
+    Z.build_news()
+    Z.build_cases()
+    Z.build_faq()
+    Z.build_about()
+    Z.build_contact()
+    Z.build_download()
+    Z.build_privacy()
+    Z.build_sitemap_html()
+    E.build_en()
+    E.build_en_products()
+    E.build_en_directions()
+    E.build_en_power()
+    for a, b in all_combos():
+        E.combo_en(a, b)
+    E.build_en_apps()
+    E.build_en_tech()
+    E.build_en_misc()
+    S.build_seo()
+    for name in ("img", "assets"):
+        src = ROOT / name
+        if src.exists():
+            shutil.copytree(src, OUT / name, dirs_exist_ok=True, ignore=shutil.ignore_patterns("opt", ".urls.json"))
+    if (ROOT / "CNAME").exists():
+        shutil.copy(ROOT / "CNAME", OUT / "CNAME")
+    (OUT / "build_stamp.txt").write_text(__import__("datetime").date.today().isoformat() + " " + str(len(PAGES)), encoding="utf-8")
+    print("built pages:", len(PAGES))
+
+
+if __name__ == "__main__":
+    main()
