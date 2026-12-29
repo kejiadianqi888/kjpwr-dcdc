@@ -6,6 +6,7 @@ from site_core import all_combos
 import build_zh as Z
 import build_en as E
 import build_seo as S
+import build_seo_content as X
 
 
 def main():
@@ -24,6 +25,7 @@ def main():
     Z.build_selector()
     Z.build_apps()
     Z.build_tech()
+    X.build_zh()
     Z.build_news()
     Z.build_cases()
     Z.build_faq()
@@ -40,6 +42,7 @@ def main():
         E.combo_en(a, b)
     E.build_en_apps()
     E.build_en_tech()
+    X.build_en()
     E.build_en_misc()
     S.build_seo()
     for name in ("img", "assets"):

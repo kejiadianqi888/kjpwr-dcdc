@@ -4,6 +4,8 @@ from site_core import *  # noqa
 from site_core import D, C, BASE, BRAND, OUT, PAGES, TODAY, INDEXNOW_KEY, V  # noqa
 from site_core import CSS, JS, LANG_JS  # noqa
 from site_core import slug_of, name_zh, all_combos  # noqa
+from dcdc_seo_zh import ZH_ARTICLES  # noqa
+from dcdc_extra_products import PAIRS as EXTRA_PAIRS  # noqa
 
 def build_seo():
     def chunk(lst, n):
@@ -72,7 +74,10 @@ Sitemap: {BASE}/sitemap-products-1.xml
 - [联系我们]({BASE}/contact/)
 
 ## 技术文章
-""" + "\n".join(f"- [{a['title']}]({BASE}/tech/{a['slug']}/)" for a in D.TECH) + """
+""" + "\n".join(f"- [{a['title']}]({BASE}/tech/{a['slug']}/)" for a in list(D.TECH) + list(ZH_ARTICLES)) + f"""
+
+## 低压与特殊电压转换
+""" + "\n".join(f"- [DC{a}V转DC{b}V]({BASE}/products/{slug_of(a, b)}/)" for a, b in EXTRA_PAIRS) + """
 
 ## 热门电压组合
 """ + "\n".join(f"- [{name_zh(a, b)}]({BASE}/products/{slug_of(a, b)}/)" for a, b in ups) + f"""

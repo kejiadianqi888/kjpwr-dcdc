@@ -2,6 +2,8 @@
 """中文页面：首页、产品中心、812 电压组合页、矩阵、选型、行业、技术、新闻等"""
 from site_core import *  # noqa
 from site_core import D, C, BASE, BRAND, OUT, PAGES, ROOT, TODAY, V, TIER_W, WIRE, IMG_POOL  # noqa
+from dcdc_extra_products import PAIRS as EXTRA_PAIRS  # noqa
+from dcdc_seo_zh import ZH_ARTICLES  # noqa
 
 def build_home():
     p = "/"
@@ -55,6 +57,8 @@ def build_products():
     picks = [(24, 48), (48, 24), (48, 110), (110, 48), (220, 110), (110, 220), (220, 48), (400, 48), (48, 400), (600, 24), (800, 400), (400, 800), (800, 48), (1000, 220), (1500, 400), (2000, 1000)]
     cs = "".join(pcard(IMG_POOL[(a + b + i) % len(IMG_POOL)], name_zh(a, b), f"/products/{slug_of(a, b)}/", f"{D.tiers_for(b)[0]}～{D.tiers_for(b)[-1]} · {D.scenario(b)[:18]}") for i, (a, b) in enumerate(picks))
     parts.append(f'<section class="dark"><div class="wrap"><h2 class="sec-t">常用电压组合</h2><div class="pgrid">{cs}</div></div></section>')
+    ex_links = "".join(f'<a href="/products/{slug_of(a, b)}/">DC{a}V转DC{b}V</a>' for a, b in EXTRA_PAIRS)
+    parts.append('<section style="background:var(--bg)"><div class="wrap"><h2 class="sec-t">低压与特殊电压转换</h2><p class="sec-p">按关键词补充的 12V/5V/3V 低压转换、24V↔12V、48V/60V/72V 转 12V 及特殊电压组合，均提供参数、接线与验收说明。</p><div class="pills" style="justify-content:center">' + ex_links + '</div></div></section>')
     layout("zh", p, "DC/DC直流变换电源产品中心_DC24V-2000V升压降压转换器_科嘉电气",
            "科嘉电气DC/DC产品中心：按升压/降压方向、按功率、按行业查找DC24V～DC2000V直流变换电源，共812个电压组合。", "".join(parts))
     reg("zh", p, "产品中心", "hub", "0.9")
@@ -270,6 +274,7 @@ def build_apps():
 def build_tech():
     p = "/tech/"
     cards = "".join(f'<a class="card" href="/tech/{a["slug"]}/"><span class="tag">{esc(a["cat"])}</span><h3>{esc(a["title"])}</h3><p>{esc(a["desc"])}</p></a>' for a in D.TECH)
+    cards += "".join(f'<a class="card" href="/tech/{a["slug"]}/"><span class="tag">{esc(a["cat"])}</span><h3>{esc(a["title"])}</h3><p>{esc(a["desc"])}</p></a>' for a in ZH_ARTICLES)
     body = banner_block(p, "DC/DC 技术资料", "选型、拓扑、散热、接线验收与安规，写给现场工程师的直流变换知识库。", [("首页", "/"), ("技术资料", None)], "banner-news.jpg") + f'<section><div class="wrap"><div class="grid3">{cards}</div></div></section>'
     layout("zh", p, "DC/DC技术资料_直流变换器选型_拓扑_散热_接线验收_科嘉电气", "DC/DC直流变换电源技术资料：选型七步法、Boost与Buck对比、隔离与非隔离、效率与散热降额、接线验收、高压安规与纹波测量。", body)
     reg("zh", p, "技术资料", "hub", "0.8")

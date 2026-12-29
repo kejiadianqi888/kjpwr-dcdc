@@ -3,6 +3,8 @@
 from site_core import *  # noqa
 from site_core import D, C, BASE, BRAND_EN, OUT, ROOT, TODAY, V, TIER_W, WIRE, IMG_POOL  # noqa
 from build_zh import news_items  # noqa
+from dcdc_extra_products import PAIRS as EXTRA_PAIRS  # noqa
+from dcdc_seo_en import EN_ARTICLES  # noqa
 
 def build_en():
     p = "/en/"
@@ -44,6 +46,8 @@ def build_en_products():
     picks = [(24, 48), (48, 24), (48, 110), (110, 48), (220, 110), (110, 220), (220, 48), (400, 48), (48, 400), (600, 24), (800, 400), (400, 800), (800, 48), (1000, 220), (1500, 400), (2000, 1000)]
     cs = "".join(pcard(IMG_POOL[(a + b + i) % len(IMG_POOL)], name_en(a, b), f"/en/products/{slug_of(a, b)}/", f"{D.tiers_for(b)[0]}-{D.tiers_for(b)[-1]}", "View More") for i, (a, b) in enumerate(picks))
     body += f'<section class="dark"><div class="wrap"><h2 class="sec-t">Common Combinations</h2><div class="pgrid">{cs}</div></div></section>'
+    ex_links = "".join(f'<a href="/en/products/{slug_of(a, b)}/">{a}V to {b}V</a>' for a, b in EXTRA_PAIRS)
+    body += f'<section style="background:var(--bg)"><div class="wrap"><h2 class="sec-t">Low-Voltage and Special Conversions</h2><p class="sec-p">Keyword-driven additions covering 12V/5V/3V rails, 24V to 12V, 48V/60V/72V to 12V and other special pairs, each with ratings, wiring and acceptance notes.</p><div class="pills" style="justify-content:center">{ex_links}</div></div></section>'
     layout("en", p, "DC-DC Converter Products_DC24V to DC2000V Boost & Buck Converters_Kejia Electric", "Kejia Electric DC-DC converter products: find boost and step-down converters from DC24V to DC2000V by direction, power and application.", body)
     reg("en", p, "Products", "hub", "0.8")
 
@@ -181,6 +185,7 @@ def build_en_apps():
 def build_en_tech():
     p = "/en/tech/"
     cards = "".join(f'<a class="card" href="/en/tech/{a["slug"]}/"><span class="tag">{esc(a["cat"])}</span><h3>{esc(a["en_title"])}</h3><p>{esc(a["en_desc"])}</p></a>' for a in D.TECH)
+    cards += "".join(f'<a class="card" href="/en/tech/{slug}/"><span class="tag">{esc(a["cat"])}</span><h3>{esc(a["title"])}</h3><p>{esc(a["desc"])}</p></a>' for slug, a in EN_ARTICLES.items())
     body = banner_block(p, "Technical Library", "Selection, topology, thermal design, wiring, acceptance and safety for DC-DC converters.", [("Home", "/en/"), ("Tech", None)], "banner-news.jpg") + f'<section><div class="wrap"><div class="grid3">{cards}</div></div></section>'
     layout("en", p, "DC-DC Converter Technical Library_Selection, Topology, Thermal, Wiring_Kejia Electric", "Technical articles on DC-DC converter selection, boost vs buck, isolation, efficiency and thermal derating, wiring and acceptance, high-voltage safety and ripple measurement.", body)
     reg("en", p, "Tech", "hub", "0.7")

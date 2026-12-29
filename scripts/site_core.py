@@ -286,7 +286,7 @@ def nav_items(lang):
             ("产品中心", p + "/products/", [("升压转换器", p + "/products/step-up/"), ("降压转换器", p + "/products/step-down/"), ("电压矩阵图", p + "/voltage-matrix/"), ("选型工具", p + "/selector/")]),
             ("行业应用", p + "/applications/"), ("技术资料", p + "/tech/"), ("新闻资讯", p + "/news/"), ("联系我们", p + "/contact/")]
 
-def header(lang, path):
+def header(lang, path, has_alt=True):
     items = nav_items(lang)
     cur = path[3:] if (lang == "en" and path.startswith("/en/")) else path
     h = ['<div class="topbar"><div class="wrap"><div class="l">']
@@ -312,8 +312,10 @@ def header(lang, path):
     h.append("</nav>")
     if lang == "en":
         h.append(f'<div class="lang"><a href="{zh_path(path)}">中文</a> <a class="on" href="#">EN</a></div>')
-    else:
+    elif has_alt:
         h.append(f'<div class="lang"><a class="on" href="#">中文</a> <a href="/en{path}">EN</a></div>')
+    else:
+        h.append('<div class="lang"><a class="on" href="#">中文</a></div>')
     h.append('<button class="menu-btn" aria-label="menu">&#9776;</button></div></header>')
     return "".join(h)
 
@@ -337,7 +339,7 @@ def floater(lang):
         return f"""<div class="float"><div class="panel" id="floatPanel"><h5>Contact {esc(BRAND_EN)}</h5><a href="tel:{C['phone_en'].replace(' ', '')}">Tel: {esc(C['phone_en'])}</a><a href="https://wa.me/{C['whatsapp'].replace('+', '')}" rel="nofollow">WhatsApp: {esc(C['whatsapp'])}</a><a href="mailto:{C['email']}">Email: {esc(C['email'])}</a><a href="/en/contact/">Send inquiry</a><img src="/img/qr-wechat.jpg" alt="WeChat QR" loading="lazy"><small>WeChat: {esc(C['wechat'])}</small></div><div class="btn-c" id="floatBtn">Chat<br>Now</div></div>"""
     return f"""<div class="float"><div class="panel" id="floatPanel"><h5>联系科嘉电气</h5><a href="tel:{C['phone']}">电话：{esc(C['phone'])}（微信同号）</a><a href="https://wa.me/{C['whatsapp'].replace('+', '')}" rel="nofollow">WhatsApp：{esc(C['whatsapp'])}</a><a href="mailto:{C['email']}">邮箱：{esc(C['email'])}</a><a href="/contact/">在线询盘</a><img src="/img/qr-wechat.jpg" alt="科嘉电气微信二维码" loading="lazy"><small>扫码加微信</small></div><div class="btn-c" id="floatBtn">在线<br>客服</div></div>"""
 
-def layout(lang, path, title, desc, body, banner=None, h1="", lead="", crumbs=None, jsonld=None, extra="", noindex=False):
+def layout(lang, path, title, desc, body, banner=None, h1="", lead="", crumbs=None, jsonld=None, extra="", noindex=False, has_alt=True):
     alt = ("/en" + path) if lang == "zh" else zh_path(path)
     ld = list(jsonld or [])
     ld.append({"@context": "https://schema.org", "@type": "Organization", "@id": BASE + "/#org", "name": C["name"], "alternateName": C["name_en"],
@@ -356,10 +358,10 @@ def layout(lang, path, title, desc, body, banner=None, h1="", lead="", crumbs=No
     html = f"""<!doctype html><html lang="{'en' if lang == 'en' else 'zh-CN'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{BASE}{path}"><link rel="alternate" hreflang="zh-CN" href="{BASE}{path if lang == 'zh' else alt}"><link rel="alternate" hreflang="en" href="{BASE}{alt if lang == 'zh' else path}"><link rel="alternate" hreflang="x-default" href="{BASE}{path if lang == 'zh' else alt}">
+<link rel="canonical" href="{BASE}{path}">{('<link rel="alternate" hreflang="zh-CN" href="' + BASE + (path if lang == 'zh' else alt) + '"><link rel="alternate" hreflang="en" href="' + BASE + (alt if lang == 'zh' else path) + '"><link rel="alternate" hreflang="x-default" href="' + BASE + (path if lang == 'zh' else alt) + '">') if has_alt else ('<link rel="alternate" hreflang="zh-CN" href="' + BASE + path + '"><link rel="alternate" hreflang="x-default" href="' + BASE + path + '">')}
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/img/banner-home.jpg">
 {robots}<link rel="icon" href="/img/logo.png"><link rel="stylesheet" href="/static/style.css">{extra}{ld_txt}</head><body>
-{header(lang, path)}
+{header(lang, path, has_alt)}
 {banner or ''}
 {body}
 {footer(lang)}{floater(lang)}<script src="/static/app.js" defer></script>
