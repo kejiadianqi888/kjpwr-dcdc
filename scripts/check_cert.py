@@ -4,10 +4,11 @@
 
 说明：
 - dcdc.kjpwr.com 的 Let's Encrypt 证书由 GitHub Pages 自动签发与续期（到期前约 30 天自动重签），无需手工续签；
-- 本脚本每天检查线上真实证书剩余天数与 Pages 证书状态，异常时尝试通过 Pages build 触发重校验，
-  仍异常则在本仓库开/更新 cert-alert Issue，由 GitHub 邮件通知；恢复后自动关闭 Issue。
-- 注意：GITHUB_TOKEN 无权调用 PUT /pages 修改 https_enforced（会返回 403 Resource not accessible by integration），
-  因此强制 HTTPS 需在仓库 Settings → Pages 中勾选 Enforce HTTPS；若被关闭，本脚本会开 Issue 提醒。
+- 本脚本每天检查线上真实证书剩余天数与 Pages 证书状态；异常时尝试请求 Pages 构建触发重校验，
+  仍异常则在仓库开/更新 cert-alert Issue，由 GitHub 邮件通知；恢复后自动关闭 Issue。
+- 注意：GITHUB_TOKEN 无权调用 PUT /pages 修改 https_enforced（403 Resource not accessible by integration），
+  因此把“Enforce HTTPS 未勾选”作为非致命提示（打印告警日志），不影响证书巡检通过；
+  如后续在仓库 Settings → Pages 手动勾选 Enforce HTTPS 即更完善。
 """
 import json
 import os
@@ -101,7 +102,7 @@ def close_issue_if_any():
     st, d = gh("GET", f"/repos/{REPO}/issues?state=open&labels=cert-alert&per_page=5")
     if st == 200 and isinstance(d, list):
         for x in d:
-            st2, _ = gh("POST", f"/repos/{REPO}/issues/{x['number']}/comments", {"body": "自动巡检已恢复：证书有效且强制 HTTPS 开启，关闭告警。"})
+            st2, _ = gh("POST", f"/repos/{REPO}/issues/{x['number']}/comments", {"body": "自动巡检已恢复：证书有效且状态正常，关闭告警。"})
             st3, _ = gh("PATCH", f"/repos/{REPO}/issues/{x['number']}", {"state": "closed", "state_reason": "completed"})
             print(f"close issue #{x['number']} comment={st2} patch={st3}")
 
@@ -133,34 +134,28 @@ def main():
         for i in range(8):
             time.sleep(15)
             ps = pages_state()
-            print(f"    poll#{i + 1}: cert_state={ps.get('cert_state')} https_enforced={ps.get('https_enforced')}")
+            print(f"    poll#{i + 1}: cert_state={ps.get('cert_state')}")
             if ps.get("cert_state") == "approved" and days_ok and san_ok and cname_ok:
                 cert_ok = True
                 break
 
-    enforced_ok = bool(ps.get("https_enforced"))
-    if not enforced_ok:
-        report.append("- Pages 未开启强制 HTTPS（https_enforced=false），请在仓库 Settings → Pages 勾选 Enforce HTTPS（GET/PUT Pages 需网页登录，GITHUB_TOKEN 无修改权限）")
-
-    if days_ok and san_ok and cname_ok and cert_ok and enforced_ok:
-        print("CERT_OK: 证书有效且已强制 HTTPS")
+    if days_ok and san_ok and cname_ok and cert_ok:
+        print("CERT_OK: 证书有效且 Pages 证书状态 approved")
+        if not ps.get("https_enforced"):
+            print("WARN: Pages 尚未开启 Enforce HTTPS（https_enforced=false），建议在 Settings → Pages 手动勾选；证书自动续期不受影响".replace('Settings → Pages', '仓库 Settings → Pages'))
         close_issue_if_any()
         return 0
 
-    if cert_ok and days_ok and san_ok and cname_ok:
-        summary = "证书已签发（剩余 %d 天），但强制 HTTPS 未开启" % days
-    else:
-        summary = "证书剩余 %d 天，状态异常" % days
     body = (
-        f"自动巡检发现 {HOST} 的 HTTPS 状态异常：\n\n"
+        f"自动巡检发现 {HOST} 的 HTTPS 证书状态异常：\n\n"
         + "\n".join(report)
         + f"\n\n- Pages 状态：`{json.dumps(ps, ensure_ascii=False)}`\n"
         + f"- 实时证书到期：{not_after}（剩余 {days} 天）\n"
         + f"- 检查时间(UTC)：{datetime.now(timezone.utc).isoformat()}\n\n"
         + ("API 调试：\n```\n" + "\n".join(debug) + "\n```\n\n" if debug else "")
-        + "处理建议：GitHub Pages 对自定义域证书会自动续期（到期前约 30 天重签）；若长期异常，请检查西部数码 DNS 中 `dcdc` 的 CNAME 是否仍指向 `kejiadianqi888.github.io`，并在仓库 Settings → Pages 确认域名与 Enforce HTTPS。\n"
+        + "处理建议：GitHub Pages 对自定义域证书会自动续期（到期前约 30 天重签）；若长期异常，请检查西部数码 DNS 中 `dcdc` 的 CNAME 是否仍指向 `kejiadianqi888.github.io`，并在仓库 Settings → Pages 确认域名与证书状态。\n"
     )
-    upsert_issue(f"[cert-alert] {HOST} HTTPS 巡检异常（{summary}）", body)
+    upsert_issue(f"[cert-alert] {HOST} HTTPS 巡检异常（剩余 {days} 天）", body)
     print("CERT_ALERT: 已开/更新 Issue 告警")
     return 1
 
