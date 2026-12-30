@@ -1,0 +1,32 @@
+name: apply-seo-geo-patch
+
+on:
+  push:
+    paths:
+      - ".github/workflows/apply-seo-geo-patch.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and apply SEO/GEO patch
+        run: |
+          curl -fsSL -o /tmp/seo_geo.patch "https://aka.doubaocdn.com/s/TjhrT3SdL7"
+          git apply --check /tmp/seo_geo.patch
+          git apply /tmp/seo_geo.patch
+          printf 'dist/\nimg/opt/\n__pycache__/\n*.pyc\n' > .gitignore
+      - name: Commit and push
+        run: |
+          git config user.name "kjpwr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add scripts .gitignore
+          git commit -m "feat(seo/geo): WebP responsive images, direct answers, richer schema, llms.txt and sitemap cleanup"
+          git push origin main
