@@ -34,14 +34,14 @@ def build_home():
                                      ("直流降压转换器（Buck）", "输入电压高于输出电压时选降压：220V 降 110V、800V 降 400V、1500V 降 400V……共 406 个组合。", dn4, "/products/step-down/")]:
         cs = "".join(pcard(IMG_POOL[(a + b + i) % len(IMG_POOL)], name_zh(a, b), f"/products/{slug_of(a, b)}/", D.scenario(b)[:20]) for i, (a, b) in enumerate(pairs))
         body.append(f'<section class="dark" style="background:#1c1c1c"><div class="wrap"><h2 class="sec-t">{esc(title)}</h2><p class="sec-p">{esc(desc)}</p><div class="pgrid">{cs}</div><p style="text-align:center;margin:26px 0 0"><a class="btn" href="{more}">查看全部组合</a></p></div></section>')
-    body.append(f'<section><div class="wrap"><div class="about"><div><h2>关于山东科嘉电气</h2><p class="lead">科嘉电气位于济南市章丘区世纪大道1617号，专注工业电源与电能变换设备。</p><p>{esc(D.ABOUT_ZH[0])}</p><p>{esc(D.ABOUT_ZH[1])}</p><a class="btn" href="/about/">了解更多</a> <a class="btn dk" href="/download/">下载公司样册</a></div><div class="ph"><img src="/img/ws-1.jpg" alt="科嘉电气生产车间" loading="lazy"><img src="/img/ws-2.jpg" alt="科嘉电气装配区" loading="lazy"><img src="/img/ws-3.jpg" alt="科嘉电气测试区" loading="lazy"><img src="/img/ws-4.jpg" alt="科嘉电气机柜装配" loading="lazy"></div></div></div></section>')
+    body.append(f'<section><div class="wrap"><div class="about"><div><h2>关于山东科嘉电气</h2><p class="lead">科嘉电气位于济南市章丘区世纪大道1617号，专注工业电源与电能变换设备。</p><p>{esc(D.ABOUT_ZH[0])}</p><p>{esc(D.ABOUT_ZH[1])}</p><a class="btn" href="/about/">了解更多</a> <a class="btn dk" href="/download/">下载公司样册</a></div><div class="ph"><img src="/img/ws-1.jpg" alt="科嘉电气生产车间" width="862" height="646" loading="lazy"><img src="/img/ws-2.jpg" alt="科嘉电气装配区" width="864" height="576" loading="lazy"><img src="/img/ws-3.jpg" alt="科嘉电气测试区" width="862" height="646" loading="lazy"><img src="/img/ws-4.jpg" alt="科嘉电气机柜装配" width="865" height="649" loading="lazy"></div></div></div></section>')
     tabs = "".join(f'<a class="{"on" if i == 0 else ""}" href="/tech/{a["slug"]}/">{esc(a["title"])}</a>' for i, a in enumerate(D.TECH[:4]))
     arts = "".join(f'<div class="a"><h3><a href="/tech/{a["slug"]}/">{esc(a["title"])}</a></h3><p>{esc(a["desc"])}</p><a class="rm" href="/tech/{a["slug"]}/">READ MORE……</a></div>' for a in D.TECH[:4])
     body.append(f'<section style="background:var(--bg)"><div class="wrap"><h2 class="sec-t">技术资料</h2><p class="sec-p">选型、拓扑、散热、接线与验收，写给现场工程师的直流变换知识库。</p><div class="tabs"><div class="tl">{tabs}<a href="/tech/">全部技术文章</a></div><div class="artlist">{arts}</div></div></div></section>')
     acs = "".join(f'<a class="card" href="/applications/{a["slug"]}/"><span class="tag">{esc(a["name"])}</span><h3>{esc(a["name"])}</h3><p>{esc(a["summary"])}</p></a>' for a in D.APPS[:6])
     body.append(f'<section><div class="wrap"><h2 class="sec-t">行业应用</h2><p class="sec-p">不同行业的直流母线电压与负载特性不同，选型重点也不同。</p><div class="grid3">{acs}</div></div></section>')
     body.append(f'<section class="dark"><div class="wrap"><h2 class="sec-t">需要选型支持？</h2><p class="sec-p">把输入电压范围、输出电压与电流、环境温度告诉我们，工程师给出型号与接线建议。</p><p style="text-align:center"><a class="btn" href="/contact/">在线询盘</a> <a class="btn gh" href="tel:{C["phone"]}">致电 {esc(C["phone"])}</a></p></div></section>')
-    ld = [{"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": BRAND, "inLanguage": ["zh-CN", "en"], "publisher": {"@id": BASE + "/#org"}}]
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": BRAND, "description": "山东科嘉电气提供DC24V～DC2000V工业DC/DC直流变换电源，覆盖29个电压等级812个升降压组合，功率100W～50kW。", "inLanguage": ["zh-CN", "en"], "publisher": {"@id": BASE + "/#org"}}]
     layout("zh", p, "DC/DC直流变换电源_DC24V-2000V直流升压器_直流降压器厂家_山东科嘉电气",
            "山东科嘉电气有限公司提供DC24V～DC2000V直流升压、降压变换电源，覆盖29个电压等级812个组合，功率100W～50kW，支持宽压输入与按工况定制。", "".join(body), jsonld=ld)
     reg("zh", p, "首页", "home", "1.0")
@@ -204,7 +204,7 @@ def combo_zh(vin, vout):
                           f"输入 DC{vin}V｜输出 DC{vout}V｜{p0}～{p1}｜效率 ≥{m['eff']}%｜{m['topo_zh']}",
                           [("首页", "/"), ("产品中心", "/products/"), ("升压转换器" if up else "降压转换器", "/products/step-up/" if up else "/products/step-down/"), (f"DC{vin}V转DC{vout}V", None)],
                           "banner-step-up.jpg" if up else "banner-step-down.jpg")]
-    parts.append(f'<section><div class="wrap"><div class="two"><div class="im"><img src="/img/{pimg}" alt="{esc(name_zh(vin, vout))}" width="520" height="420"></div><div class="doc"><p>{esc(opening)}</p><p class="note">下面按“参数表 → 拓扑 → 接线 → 验收 → 误区 → 选型 → 问答”展开，现场施工和验收可以直接照着做。</p><p><a class="btn" href="#inquiry">获取报价</a> <a class="btn dk" href="/contact/">技术咨询</a></p><div class="pills">{rel}</div></div></div></div></section>')
+    parts.append(f'<section><div class="wrap"><div class="two"><div class="im"><img src="/img/{pimg}" alt="{esc(name_zh(vin, vout))}" width="520" height="420"></div><div class="doc"><div class="note"><b>直接回答：</b>DC{vin}V 转 DC{vout}V 直流{"升压" if up else "降压"}电源，输入范围 DC{in_lo}V～DC{in_hi}V，输出 DC{vout}V，功率 {p0}～{p1}，满载效率 ≥{m["eff"]}%，采用{m["topo_zh"]}。满载输出电流约 {fmt_a(i_out_max)} A，最大输入电流约 {fmt_a(i_in_max)} A；按最高环境温度降额后留 20%～30% 余量。</div><p>{esc(opening)}</p><p class="note">下面按“参数表 → 拓扑 → 接线 → 验收 → 误区 → 选型 → 问答”展开，现场施工和验收可以直接照着做。</p><p><a class="btn" href="#inquiry">获取报价</a> <a class="btn dk" href="/contact/">技术咨询</a></p><div class="pills">{rel}</div></div></div></div></section>')
     parts.append(f'<section style="padding-top:0"><div class="wrap doc"><h2>一、技术参数</h2>{spec}<h2>功率档位与电流对照</h2><table class="tbl"><tr><th>功率档</th><th>额定输出电流（DC{vout}V）</th><th>输入电流（DC{vin}V，效率按 {m["eff"]}%）</th></tr>{tier_rows}</table></div></section>')
     parts.append(f'<section style="background:var(--bg)"><div class="wrap doc"><h2>二、拓扑与工作原理</h2><p>{esc(topo_p)}</p><h2>三、接线与上电步骤</h2><p>{esc(wire_p)}</p>{steps}</div></section>')
     parts.append(f'<section><div class="wrap doc"><h2>四、验收与测试方法</h2>{accept}<h2>五、常见误区</h2><ul>{"".join("<li>" + x + "</li>" for x in mist)}</ul><h2>六、选型建议</h2>{sel}</div></section>')
@@ -282,10 +282,10 @@ def build_tech():
         path = f"/tech/{a['slug']}/"
         doc = "".join(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in ps) for h, ps in a["body"])
         body = banner_block(path, a["title"], a["desc"], [("首页", "/"), ("技术资料", "/tech/"), (a["title"], None)], "banner-news.jpg")
-        body += f'<section><div class="wrap doc"><p class="note">{esc(a["desc"])}</p>{doc}<p><a class="btn" href="/contact/">需要选型支持？</a> <a class="btn dk" href="/voltage-matrix/">查看电压矩阵</a></p></div></section>'
-        ld = {"@context": "https://schema.org", "@type": "TechArticle", "headline": a["title"], "description": a["desc"], "inLanguage": "zh-CN", "mainEntityOfPage": BASE + path, "author": {"@id": BASE + "/#org"}}
+        body += f'<section><div class="wrap doc"><p class="note">{esc(a["desc"])}</p><p class="note">发布日期：2026-12-29 · 更新日期：2026-12-29 · 作者：山东科嘉电气技术团队</p>{doc}<p><a class="btn" href="/contact/">需要选型支持？</a> <a class="btn dk" href="/voltage-matrix/">查看电压矩阵</a></p></div></section>'
+        ld = {"@context": "https://schema.org", "@type": "TechArticle", "headline": a["title"], "description": a["desc"], "inLanguage": "zh-CN", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": BASE + path, "author": {"@id": BASE + "/#org"}, "publisher": {"@id": BASE + "/#org"}}
         layout("zh", path, f"{a['title']}_DC/DC技术资料_科嘉电气", a["desc"], body, jsonld=[ld])
-        reg("zh", path, a["title"], "tech", "0.6")
+        reg("zh", path, a["title"], "tech", "0.6", lastmod="2026-12-29")
 
 def load_auto_news():
     f = ROOT / "data" / "news_auto.json"
@@ -341,7 +341,8 @@ def build_faq():
 def build_about():
     p = "/about/"
     doc = "".join(f"<p>{esc(x)}</p>" for x in D.ABOUT_ZH)
-    ws = "".join(f'<img src="/img/ws-{i}.jpg" alt="科嘉电气车间与生产设备" loading="lazy">' for i in range(1, 5))
+    ws_dims = {1: (862, 646), 2: (864, 576), 3: (862, 646), 4: (865, 649)}
+    ws = "".join(f'<img src="/img/ws-{i}.jpg" alt="科嘉电气车间与生产设备" width="{ws_dims[i][0]}" height="{ws_dims[i][1]}" loading="lazy">' for i in range(1, 5))
     body = banner_block(p, "关于山东科嘉电气", "专注工业电源与电能变换设备，DC/DC 直流变换电源覆盖 DC24V～DC2000V。", [("首页", "/"), ("关于我们", None)], "banner-about.jpg")
     body += f'<section><div class="wrap"><div class="two"><div class="doc">{doc}<p><b>公司名称：</b>{esc(C["name"])}<br><b>地址：</b>{esc(C["addr"])}<br><b>电话：</b>{esc(C["phone"])}（微信同号）<br><b>邮箱：</b>{esc(C["email"])}</p><p><a class="btn" href="/contact/">联系我们</a> <a class="btn dk" href="/download/">下载公司样册</a></p></div><div class="ph" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">{ws}</div></div></div></section>'
     layout("zh", p, "关于我们_山东科嘉电气有限公司_DC/DC直流变换电源制造商", "山东科嘉电气有限公司，位于济南市章丘区世纪大道1617号，专注工业电源与电能变换设备，DC/DC直流变换电源覆盖DC24V～DC2000V。", body)
@@ -349,7 +350,7 @@ def build_about():
 
 def build_contact():
     p = "/contact/"
-    info = f"""<div class="doc"><h2>联系方式</h2><p><b>公司名称：</b>{esc(C['name'])}</p><p><b>电话：</b><a href="tel:{C['phone']}">{esc(C['phone'])}</a>（微信同号）</p><p><b>邮箱：</b><a href="mailto:{C['email']}">{esc(C['email'])}</a></p><p><b>WhatsApp：</b>{esc(C['whatsapp'])}</p><p><b>地址：</b>{esc(C['addr'])}</p><img src="/img/qr-wechat.jpg" alt="科嘉电气微信二维码" style="width:160px;margin-top:8px"></div>"""
+    info = f"""<div class="doc"><h2>联系方式</h2><p><b>公司名称：</b>{esc(C['name'])}</p><p><b>电话：</b><a href="tel:{C['phone']}">{esc(C['phone'])}</a>（微信同号）</p><p><b>邮箱：</b><a href="mailto:{C['email']}">{esc(C['email'])}</a></p><p><b>WhatsApp：</b>{esc(C['whatsapp'])}</p><p><b>地址：</b>{esc(C['addr'])}</p><img src="/img/qr-wechat.jpg" alt="科嘉电气微信二维码" width="160" height="160" style="width:160px;margin-top:8px"></div>"""
     body = banner_block(p, "联系我们", "选型咨询、报价与定制需求，欢迎来电或在线留言。", [("首页", "/"), ("联系我们", None)], "banner-contact.jpg") + f'<section><div class="wrap"><div class="two">{info}<div>{inquiry_block("联系科嘉电气", "/contact/")}</div></div></div></section>'
     layout("zh", p, "联系我们_山东科嘉电气有限公司_电话15820090586", f"山东科嘉电气有限公司联系方式：电话{C['phone']}（微信同号），邮箱{C['email']}，地址{C['addr']}。", body)
     reg("zh", p, "联系我们", "page", "0.6")

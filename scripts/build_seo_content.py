@@ -129,7 +129,7 @@ def product_zh(vin, vout):
                           f"输入 DC{vin}V｜输出 DC{vout}V｜{p0}～{p1}｜效率 ≥{eff}%｜{m['topo_zh']}",
                           [("首页", "/"), ("产品中心", "/products/"), ("升压转换器" if up else "降压转换器", "/products/step-up/" if up else "/products/step-down/"), (f"DC{vin}V转DC{vout}V", None)],
                           "banner-step-up.jpg" if up else "banner-step-down.jpg")]
-    parts.append(f'<section><div class="wrap"><div class="two"><div class="im"><img src="/img/{pimg}" alt="{esc(name_zh(vin, vout))}" width="520" height="420"></div><div class="doc"><p>DC{vin}V 转 DC{vout}V 直流{direction}电源用于把 {vin}V 直流电压变换成 {vout}V，适用于{esc(scene)}。'
+    parts.append(f'<section><div class="wrap"><div class="two"><div class="im"><img src="/img/{pimg}" alt="{esc(name_zh(vin, vout))}" width="520" height="420"></div><div class="doc"><div class="note"><b>直接回答：</b>DC{vin}V 转 DC{vout}V 直流{direction}电源，输入范围 DC{in_lo}V～DC{in_hi}V，输出 DC{vout}V，功率 {p0}～{p1}，满载效率 ≥{eff}%，采用{m["topo_zh"]}。满载输出电流约 {fmt_a(i_out_max)} A，最大输入电流约 {fmt_a(i_in_max)} A；按最高环境温度降额后留 20%～30% 余量。</div><p>DC{vin}V 转 DC{vout}V 直流{direction}电源用于把 {vin}V 直流电压变换成 {vout}V，适用于{esc(scene)}。'
                  f'按功率档 {p0}～{p1} 计算，输出电流约 {fmt_a(TIER_W[p0] / vout)}～{fmt_a(i_out_max)} A，输入电流最大约 {fmt_a(i_in_max)} A。</p>'
                  f'<p class="note">页面按“参数表 → 工作原理 → 典型应用 → 接线 → 验收 → 误区 → 问答”展开，现场选型和验收可直接对照。除标准功率档外，10W/20W/50W 等小功率也可按需定制。</p>'
                  f'<p><a class="btn" href="#inquiry">获取报价</a> <a class="btn dk" href="/contact/">技术咨询</a></p><div class="pills">{rel_links}</div></div></div></div></section>')
@@ -233,7 +233,7 @@ def product_en(vin, vout):
                           f"Input DC{vin}V | Output DC{vout}V | {p0}-{p1} | Efficiency >= {eff}% | {m['topo_en']}",
                           [("Home", "/en/"), ("Products", "/en/products/"), ("Step-up" if up else "Step-down", "/en/products/step-up/" if up else "/en/products/step-down/"), (f"{vin}V to {vout}V", None)],
                           "banner-step-up.jpg" if up else "banner-step-down.jpg")]
-    parts.append(f'<section><div class="wrap"><div class="two"><div class="im"><img src="/img/{pimg}" alt="{esc(name_en(vin, vout))}" width="520" height="420"></div><div class="doc"><p>A DC{vin}V to DC{vout}V {direction.lower()} converter changes a {vin}V DC bus to {vout}V for {esc(scene)}. With ratings from {p0} to {p1}, output current is about {fmt_a(TIER_W[p0] / vout)}-{fmt_a(i_out_max)} A and maximum input current about {fmt_a(i_in_max)} A.</p>'
+    parts.append(f'<section><div class="wrap"><div class="two"><div class="im"><img src="/img/{pimg}" alt="{esc(name_en(vin, vout))}" width="520" height="420"></div><div class="doc"><div class="note"><b>Direct answer:</b> The DC{vin}V to DC{vout}V {direction.lower()} converter accepts DC{in_lo}V to DC{in_hi}V, delivers DC{vout}V at {p0} to {p1}, and achieves at least {eff}% full-load efficiency using {m['topo_en']}. Full-load output current is about {fmt_a(i_out_max)} A and maximum input current about {fmt_a(i_in_max)} A; derate for ambient temperature and leave 20%-30% margin.</div><p>A DC{vin}V to DC{vout}V {direction.lower()} converter changes a {vin}V DC bus to {vout}V for {esc(scene)}. With ratings from {p0} to {p1}, output current is about {fmt_a(TIER_W[p0] / vout)}-{fmt_a(i_out_max)} A and maximum input current about {fmt_a(i_in_max)} A.</p>'
                  f'<p><a class="btn" href="#inquiry">Get a quote</a> <a class="btn dk" href="/en/contact/">Technical support</a></p><div class="pills">{rel_links}</div></div></div></div></section>')
     parts.append(f'<section style="padding-top:0"><div class="wrap doc"><h2>1. Technical Data</h2>{spec}<h2>Ratings and Current</h2><table class="tbl"><tr><th>Rating</th><th>Output current (DC{vout}V)</th><th>Input current (DC{vin}V, {eff}%)</th></tr>{tier_rows}</table></div></section>')
     parts.append(f'<section style="background:var(--bg)"><div class="wrap doc"><h2>2. Operation and Topology</h2><p>{esc(topo)}</p>{note}<h2>3. Typical Applications</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in scene.split("、")[:4]) + f'</ul><h2>4. Wiring and Power-up</h2>{steps}</div></section>')
@@ -280,7 +280,7 @@ def article_zh(a, has_en):
            "keywords": "、".join(a["keywords"]), "articleSection": a["cat"]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in a["faq"]]}]
     layout("zh", path, f"{a['title']}_DC/DC技术资料_科嘉电气", a["desc"], "".join(body), jsonld=ld, has_alt=has_en)
-    reg("zh", path, a["title"], "tech", "0.7")
+    reg("zh", path, a["title"], "tech", "0.7", lastmod=a["date"])
 
 
 def article_en(a, slug):
@@ -301,7 +301,7 @@ def article_en(a, slug):
            "keywords": ", ".join(a["keywords"]), "articleSection": a["cat"]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in a["faq"]]}]
     layout("en", path, f"{a['title']}_Kejia Electric", a["desc"], "".join(body), jsonld=ld)
-    reg("en", path, a["title"], "tech", "0.6")
+    reg("en", path, a["title"], "tech", "0.6", lastmod=a["date"])
 
 
 def build_zh():

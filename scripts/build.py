@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """kjpwr.com 静态站构建入口：python3 scripts/build.py"""
 import shutil
+import subprocess
+import sys
 from site_core import OUT, ROOT, PAGES, V
 from site_core import all_combos
 import build_zh as Z
@@ -11,6 +13,7 @@ import auto_articles as A
 
 
 def main():
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "optimize_images.py"), "--only-missing"], check=False)
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
@@ -52,7 +55,7 @@ def main():
     for name in ("img", "assets"):
         src = ROOT / name
         if src.exists():
-            shutil.copytree(src, OUT / name, dirs_exist_ok=True, ignore=shutil.ignore_patterns("opt", ".urls.json"))
+            shutil.copytree(src, OUT / name, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".urls.json"))
     if (ROOT / "CNAME").exists():
         shutil.copy(ROOT / "CNAME", OUT / "CNAME")
     (OUT / "build_stamp.txt").write_text(__import__("datetime").date.today().isoformat() + " " + str(len(PAGES)), encoding="utf-8")

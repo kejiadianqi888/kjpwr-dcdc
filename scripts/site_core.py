@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """kjpwr.com DC/DC 站点生成器：公共配置、模板与部件"""
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -100,7 +101,7 @@ CSS = r"""
 :root{--o:#f2620f;--o2:#d9540a;--dk:#1f1f1f;--dk2:#2b2b2b;--ink:#262626;--mut:#666;--line:#e6e6e6;--bg:#f6f7f8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:15px/1.8 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
-a{color:inherit;text-decoration:none}img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}img{max-width:100%;height:auto;display:block}picture{display:contents}
 .wrap{width:1200px;max-width:100%;margin:0 auto;padding:0 16px}
 .topbar{background:#111;color:#bbb;font-size:13px}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:12px;flex-wrap:wrap}
@@ -325,26 +326,89 @@ def footer(lang):
 <div><h4>{esc(C['name_en'])}</h4><p class="desc">{esc(BRAND_EN)} designs and builds industrial DC-DC converters from DC24V to DC2000V: boost and step-down, 100W to 50kW, isolated or non-isolated, with wide input ranges and custom interfaces.</p></div>
 <div><h4>Site Navigation</h4><ul><li><a href="/en/">Home</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/products/">Products</a></li><li><a href="/en/applications/">Applications</a></li><li><a href="/en/tech/">Tech</a></li><li><a href="/en/news/">News</a></li><li><a href="/en/contact/">Contact</a></li></ul></div>
 <div><h4>Product Navigation</h4><ul><li><a href="/en/products/step-up/">Step-up Converters</a></li><li><a href="/en/products/step-down/">Step-down Converters</a></li><li><a href="/en/voltage-matrix/">Voltage Matrix</a></li><li><a href="/en/selector/">Selection Tool</a></li><li><a href="/en/download/">Brochure</a></li></ul></div>
-<div><h4>Contact Information</h4><ul><li>Tel: {esc(C['phone_en'])}</li><li>Email: <a href="mailto:{C['email']}">{C['email']}</a></li><li>WhatsApp: {esc(C['whatsapp'])}</li><li>Address: {esc(C['addr_en'])}</li></ul><img class="qr" src="/img/qr-wechat.jpg" alt="WeChat QR" loading="lazy"></div>
+<div><h4>Contact Information</h4><ul><li>Tel: {esc(C['phone_en'])}</li><li>Email: <a href="mailto:{C['email']}">{C['email']}</a></li><li>WhatsApp: {esc(C['whatsapp'])}</li><li>Address: {esc(C['addr_en'])}</li></ul><img class="qr" src="/img/qr-wechat.jpg" width="160" height="160" alt="WeChat QR" loading="lazy"></div>
 </div><div class="copy"><span>© 2026 {esc(C['name_en'])}. All rights reserved.</span><span><a href="/en/sitemap/">Sitemap</a> · <a href="/en/privacy/">Privacy</a></span></div></div></footer>"""
     return f"""<footer class="ft"><div class="wrap"><div class="cols">
 <div><h4>{esc(C['name'])}</h4><p class="desc">科嘉电气专注工业 DC/DC 直流变换电源，覆盖 DC24V～DC2000V 共 29 个电压等级，提供升压、降压两类方案，功率 100W～50kW，支持宽压输入、恒压/恒流控制与按工况定制。</p></div>
 <div><h4>网站导航</h4><ul><li><a href="/">首页</a></li><li><a href="/about/">关于我们</a></li><li><a href="/products/">产品中心</a></li><li><a href="/applications/">行业应用</a></li><li><a href="/tech/">技术资料</a></li><li><a href="/news/">新闻资讯</a></li><li><a href="/contact/">联系我们</a></li></ul></div>
 <div><h4>产品导航</h4><ul><li><a href="/products/step-up/">升压转换器</a></li><li><a href="/products/step-down/">降压转换器</a></li><li><a href="/voltage-matrix/">电压矩阵图</a></li><li><a href="/selector/">选型工具</a></li><li><a href="/download/">公司样册下载</a></li></ul></div>
-<div><h4>联系方式</h4><ul><li>电话：{esc(C['phone'])}（微信同号）</li><li>邮箱：<a href="mailto:{C['email']}">{C['email']}</a></li><li>WhatsApp：{esc(C['whatsapp'])}</li><li>地址：{esc(C['addr'])}</li></ul><img class="qr" src="/img/qr-wechat.jpg" alt="科嘉电气微信二维码" loading="lazy"></div>
+<div><h4>联系方式</h4><ul><li>电话：{esc(C['phone'])}（微信同号）</li><li>邮箱：<a href="mailto:{C['email']}">{C['email']}</a></li><li>WhatsApp：{esc(C['whatsapp'])}</li><li>地址：{esc(C['addr'])}</li></ul><img class="qr" src="/img/qr-wechat.jpg" width="160" height="160" alt="科嘉电气微信二维码" loading="lazy"></div>
 </div><div class="copy"><span>© 2026 {esc(C['name'])} 版权所有</span><span><a href="/sitemap/">网站地图</a> · <a href="/privacy/">隐私政策</a> · <a href="/llms.txt">数据索引</a></span></div></div></footer>"""
 
 def floater(lang):
     if lang == "en":
-        return f"""<div class="float"><div class="panel" id="floatPanel"><h5>Contact {esc(BRAND_EN)}</h5><a href="tel:{C['phone_en'].replace(' ', '')}">Tel: {esc(C['phone_en'])}</a><a href="https://wa.me/{C['whatsapp'].replace('+', '')}" rel="nofollow">WhatsApp: {esc(C['whatsapp'])}</a><a href="mailto:{C['email']}">Email: {esc(C['email'])}</a><a href="/en/contact/">Send inquiry</a><img src="/img/qr-wechat.jpg" alt="WeChat QR" loading="lazy"><small>WeChat: {esc(C['wechat'])}</small></div><div class="btn-c" id="floatBtn">Chat<br>Now</div></div>"""
-    return f"""<div class="float"><div class="panel" id="floatPanel"><h5>联系科嘉电气</h5><a href="tel:{C['phone']}">电话：{esc(C['phone'])}（微信同号）</a><a href="https://wa.me/{C['whatsapp'].replace('+', '')}" rel="nofollow">WhatsApp：{esc(C['whatsapp'])}</a><a href="mailto:{C['email']}">邮箱：{esc(C['email'])}</a><a href="/contact/">在线询盘</a><img src="/img/qr-wechat.jpg" alt="科嘉电气微信二维码" loading="lazy"><small>扫码加微信</small></div><div class="btn-c" id="floatBtn">在线<br>客服</div></div>"""
+        return f"""<div class="float"><div class="panel" id="floatPanel"><h5>Contact {esc(BRAND_EN)}</h5><a href="tel:{C['phone_en'].replace(' ', '')}">Tel: {esc(C['phone_en'])}</a><a href="https://wa.me/{C['whatsapp'].replace('+', '')}" rel="nofollow">WhatsApp: {esc(C['whatsapp'])}</a><a href="mailto:{C['email']}">Email: {esc(C['email'])}</a><a href="/en/contact/">Send inquiry</a><img src="/img/qr-wechat.jpg" width="160" height="160" alt="WeChat QR" loading="lazy"><small>WeChat: {esc(C['wechat'])}</small></div><div class="btn-c" id="floatBtn">Chat<br>Now</div></div>"""
+    return f"""<div class="float"><div class="panel" id="floatPanel"><h5>联系科嘉电气</h5><a href="tel:{C['phone']}">电话：{esc(C['phone'])}（微信同号）</a><a href="https://wa.me/{C['whatsapp'].replace('+', '')}" rel="nofollow">WhatsApp：{esc(C['whatsapp'])}</a><a href="mailto:{C['email']}">邮箱：{esc(C['email'])}</a><a href="/contact/">在线询盘</a><img src="/img/qr-wechat.jpg" width="160" height="160" alt="科嘉电气微信二维码" loading="lazy"><small>扫码加微信</small></div><div class="btn-c" id="floatBtn">在线<br>客服</div></div>"""
+
+
+def org_jsonld(lang="zh"):
+    if lang == "en":
+        desc = "Industrial DC-DC converter manufacturer: DC24V to DC2000V, 29 voltage levels, 812 boost and step-down combinations, 100W to 50kW, wide input and custom designs."
+    else:
+        desc = "工业 DC/DC 直流变换电源制造商：DC24V～DC2000V，29 个电压等级，812 个升压/降压组合，功率 100W～50kW，支持宽压输入与按工况定制。"
+    return {
+        "@context": "https://schema.org", "@type": "Organization", "@id": BASE + "/#org",
+        "name": C["name"], "alternateName": C["name_en"], "description": desc,
+        "url": BASE + "/", "logo": BASE + "/img/logo.png",
+        "telephone": "+86" + C["phone"], "email": C["email"],
+        "address": {"@type": "PostalAddress", "streetAddress": C["addr"] if lang == "zh" else C["addr_en"],
+                    "addressLocality": "Jinan", "addressRegion": "Shandong", "addressCountry": "CN"},
+        "contactPoint": [{"@type": "ContactPoint", "telephone": "+86" + C["phone"], "email": C["email"],
+                           "contactType": "sales", "areaServed": ["CN", "Worldwide"],
+                           "availableLanguage": ["zh-CN", "en"]}],
+        "sameAs": ["https://www.kjpwr.com/"]
+    }
+
+
+_IMG_MANIFEST = None
+
+
+def _get_img_manifest():
+    global _IMG_MANIFEST
+    if _IMG_MANIFEST is not None:
+        return _IMG_MANIFEST
+    p = ROOT / "img" / "opt" / "manifest.json"
+    try:
+        _IMG_MANIFEST = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    except Exception:
+        _IMG_MANIFEST = {}
+    return _IMG_MANIFEST
+
+
+def enhance_html(html):
+    """Serve WebP variants with fallback, and fill width/height from the image manifest."""
+    manifest = _get_img_manifest()
+    if not manifest:
+        return html
+    for name, info in manifest.items():
+        variants = info.get("v") or []
+        if variants:
+            html = html.replace(f"url(/img/{name})", f"url(/img/opt/{variants[-1][1]})")
+
+    def repl(m):
+        tag = m.group(0)
+        ms = re.search(r'src="/img/([^"]+)"', tag)
+        if not ms:
+            return tag
+        info = manifest.get(ms.group(1))
+        if not info:
+            return tag
+        if "width=" not in tag:
+            tag = tag.replace("<img ", f'<img width="{info["w"]}" height="{info["h"]}" ', 1)
+        variants = info.get("v") or []
+        if not variants:
+            return tag
+        srcset = ", ".join(f"/img/opt/{fn} {w}w" for w, fn, _ in variants)
+        return (f'<picture><source type="image/webp" srcset="{srcset}" '
+                f'sizes="(max-width: 768px) 100vw, 760px">{tag}</picture>')
+
+    return re.sub(r"<img\b[^>]*>", repl, html)
+
 
 def layout(lang, path, title, desc, body, banner=None, h1="", lead="", crumbs=None, jsonld=None, extra="", noindex=False, has_alt=True):
     alt = ("/en" + path) if lang == "zh" else zh_path(path)
     ld = list(jsonld or [])
-    ld.append({"@context": "https://schema.org", "@type": "Organization", "@id": BASE + "/#org", "name": C["name"], "alternateName": C["name_en"],
-               "url": BASE + "/", "logo": BASE + "/img/logo.png", "telephone": "+86" + C["phone"], "email": C["email"],
-               "address": {"@type": "PostalAddress", "streetAddress": C["addr"] if lang == "zh" else C["addr_en"], "addressLocality": "Jinan", "addressRegion": "Shandong", "addressCountry": "CN"}})
+    ld.append(org_jsonld(lang))
     if crumbs:
         items = []
         for i, (n, u) in enumerate(crumbs):
@@ -366,6 +430,7 @@ def layout(lang, path, title, desc, body, banner=None, h1="", lead="", crumbs=No
 {body}
 {footer(lang)}{floater(lang)}<script src="/static/app.js" defer></script>
 {'<script src="/static/lang.js" defer></script>' if path == '/' else ''}</body></html>"""
+    html = enhance_html(html)
     write((path.lstrip("/") + "index.html") if path.endswith("/") else path.lstrip("/"), html)
     return html
 

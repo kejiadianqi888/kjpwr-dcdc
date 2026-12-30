@@ -1,0 +1,4 @@
+dist/
+img/opt/
+__pycache__/
+*.pyc
