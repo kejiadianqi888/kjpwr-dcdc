@@ -1,5 +1,195 @@
 [
  {
+  "title": "DC28V转DC48V电源怎么选型：功率100W～1kW、效率≥94%的设计要点",
+  "title_en": "DC28V to DC48V Step-up Converter: Selection Notes for 100W-1kW, 94% Efficiency",
+  "excerpt": "本文以DC28V转DC48V为例，说明升压比1.71下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC48V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 1.71.",
+  "body": [
+   "DC28V转DC48V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于通信电源、数据中心、AGV 与储能低压母线，在通信基站、AGV 与机器人、车载等现场都能见到。它的变换比是1.71，理想占空比约41.7%，属于升压工况。按满载1kW核算：输出电流约20.8 A（100W档时约2.08 A），输入电流最大约38.0 A，效率按不低于94%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约50.7 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合可采用非隔离Boost拓扑，效率高、体积小；系统要求输入输出隔离时再改选隔离机型。满载损耗约60 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC48V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压53V±2%、过流1.2倍额定（约25.0 A）以及短路与过温保护。",
+   "总结：DC28V转DC48V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为100W / 300W / 500W / 1kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC48V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds telecom power, data centers, AGVs and low-voltage energy storage buses. The conversion ratio is 1.71 with an ideal duty cycle of about 41.7%.",
+   "At the 1kW rating, output current is about 20.8 A and maximum input current about 38.0 A at 94% efficiency. At the low line of DC21V, input current rises to about 50.7 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is non-isolated boost. Full-load loss is about 60 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC48V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 53V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 100W / 300W / 500W / 1kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "title": "DC28V转DC24V电源怎么选型：功率100W～1kW、效率≥94%的设计要点",
+  "title_en": "DC28V to DC24V Step-down Converter: Selection Notes for 100W-1kW, 94% Efficiency",
+  "excerpt": "本文以DC28V转DC24V为例，说明降压比0.86下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC24V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 0.86.",
+  "body": [
+   "DC28V转DC24V直流降压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于车载电子、工业控制柜、AGV 与通信设备的常用低压，在通信基站、AGV 与机器人、车载等现场都能见到。它的变换比是0.86，理想占空比约85.7%，属于降压工况。按满载1kW核算：输出电流约41.7 A（100W档时约4.17 A），输入电流最大约38.0 A，效率按不低于94%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约50.7 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合可采用非隔离同步Buck拓扑，效率高、体积小；系统要求输入输出隔离时再改选隔离机型。满载损耗约60 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC24V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压26V±2%、过流1.2倍额定（约50.0 A）以及短路与过温保护。",
+   "总结：DC28V转DC24V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为100W / 300W / 500W / 1kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC24V step-down converter takes its input from aircraft ground power, special vehicles and military electronics and feeds vehicle electronics, control cabinets, AGVs and telecom equipment. The conversion ratio is 0.86 with an ideal duty cycle of about 85.7%.",
+   "At the 1kW rating, output current is about 41.7 A and maximum input current about 38.0 A at 94% efficiency. At the low line of DC21V, input current rises to about 50.7 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is non-isolated synchronous buck. Full-load loss is about 60 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC24V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 26V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 100W / 300W / 500W / 1kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "title": "DC24V转DC2000V电源怎么选型：功率10kW～50kW、效率≥90%的设计要点",
+  "title_en": "DC24V to DC2000V Step-up Converter: Selection Notes for 10kW-50kW, 90% Efficiency",
+  "excerpt": "本文以DC24V转DC2000V为例，说明升压比83.33下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC24V to DC2000V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 83.33.",
+  "body": [
+   "DC24V转DC2000V直流升压电源，输入侧常见于车载电子、工业控制柜、AGV 与通信设备的常用低压，输出侧服务于高压直流输电试验、特种电源与科研装置，在高压直流试验、脉冲功率、静电除尘等现场都能见到。它的变换比是83.33，理想占空比约98.8%，属于升压工况。按满载50kW核算：输出电流约25.0 A（10kW档时约5.00 A），输入电流最大约2315 A，效率按不低于90%计。额定24V 输入允许跌到DC18V，此时输入电流会升到约3086 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约5000 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC18V～DC30V范围内；空载输出电压应为DC2000V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压2200V±2%、过流1.2倍额定（约30.0 A）以及短路与过温保护。",
+   "总结：DC24V转DC2000V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为10kW / 20kW / 30kW / 50kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC24V to DC2000V step-up converter takes its input from vehicle electronics, control cabinets, AGVs and telecom equipment and feeds HVDC test benches, special power supplies and research equipment. The conversion ratio is 83.33 with an ideal duty cycle of about 98.8%.",
+   "At the 50kW rating, output current is about 25.0 A and maximum input current about 2315 A at 90% efficiency. At the low line of DC18V, input current rises to about 3086 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 5000 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC2000V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 2200V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 10kW / 20kW / 30kW / 50kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "title": "DC24V转DC1500V电源怎么选型：功率10kW～50kW、效率≥90%的设计要点",
+  "title_en": "DC24V to DC1500V Step-up Converter: Selection Notes for 10kW-50kW, 90% Efficiency",
+  "excerpt": "本文以DC24V转DC1500V为例，说明升压比62.50下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC24V to DC1500V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 62.50.",
+  "body": [
+   "DC24V转DC1500V直流升压电源，输入侧常见于车载电子、工业控制柜、AGV 与通信设备的常用低压，输出侧服务于1500V 光伏系统与大型储能，在高压直流试验、脉冲功率、静电除尘等现场都能见到。它的变换比是62.50，理想占空比约98.4%，属于升压工况。按满载50kW核算：输出电流约33.3 A（10kW档时约6.67 A），输入电流最大约2315 A，效率按不低于90%计。额定24V 输入允许跌到DC18V，此时输入电流会升到约3086 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约5000 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC18V～DC30V范围内；空载输出电压应为DC1500V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压1650V±2%、过流1.2倍额定（约40.0 A）以及短路与过温保护。",
+   "总结：DC24V转DC1500V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为10kW / 20kW / 30kW / 50kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC24V to DC1500V step-up converter takes its input from vehicle electronics, control cabinets, AGVs and telecom equipment and feeds 1500V PV systems and large-scale storage. The conversion ratio is 62.50 with an ideal duty cycle of about 98.4%.",
+   "At the 50kW rating, output current is about 33.3 A and maximum input current about 2315 A at 90% efficiency. At the low line of DC18V, input current rises to about 3086 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 5000 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC1500V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 1650V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 10kW / 20kW / 30kW / 50kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "title": "DC24V转DC1200V电源怎么选型：功率5kW～30kW、效率≥90%的设计要点",
+  "title_en": "DC24V to DC1200V Step-up Converter: Selection Notes for 5kW-30kW, 90% Efficiency",
+  "excerpt": "本文以DC24V转DC1200V为例，说明升压比50.00下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC24V to DC1200V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 50.00.",
+  "body": [
+   "DC24V转DC1200V直流升压电源，输入侧常见于车载电子、工业控制柜、AGV 与通信设备的常用低压，输出侧服务于光伏、储能与轨道交通，在1500V 光伏前级、轨道交通牵等现场都能见到。它的变换比是50.00，理想占空比约98.0%，属于升压工况。按满载30kW核算：输出电流约25.0 A（5kW档时约4.17 A），输入电流最大约1389 A，效率按不低于90%计。额定24V 输入允许跌到DC18V，此时输入电流会升到约1852 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约3000 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC18V～DC30V范围内；空载输出电压应为DC1200V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压1320V±2%、过流1.2倍额定（约30.0 A）以及短路与过温保护。",
+   "总结：DC24V转DC1200V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为5kW / 10kW / 20kW / 30kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC24V to DC1200V step-up converter takes its input from vehicle electronics, control cabinets, AGVs and telecom equipment and feeds PV, energy storage and rail transit. The conversion ratio is 50.00 with an ideal duty cycle of about 98.0%.",
+   "At the 30kW rating, output current is about 25.0 A and maximum input current about 1389 A at 90% efficiency. At the low line of DC18V, input current rises to about 1852 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 3000 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC1200V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 1320V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 5kW / 10kW / 20kW / 30kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "title": "DC24V转DC1000V电源怎么选型：功率5kW～30kW、效率≥90%的设计要点",
+  "title_en": "DC24V to DC1000V Step-up Converter: Selection Notes for 5kW-30kW, 90% Efficiency",
+  "excerpt": "本文以DC24V转DC1000V为例，说明升压比41.67下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC24V to DC1000V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 41.67.",
+  "body": [
+   "DC24V转DC1000V直流升压电源，输入侧常见于车载电子、工业控制柜、AGV 与通信设备的常用低压，输出侧服务于光伏、储能与充电设施高压母线，在1500V 光伏前级、轨道交通牵等现场都能见到。它的变换比是41.67，理想占空比约97.6%，属于升压工况。按满载30kW核算：输出电流约30.0 A（5kW档时约5.00 A），输入电流最大约1389 A，效率按不低于90%计。额定24V 输入允许跌到DC18V，此时输入电流会升到约1852 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约3000 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC18V～DC30V范围内；空载输出电压应为DC1000V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压1100V±2%、过流1.2倍额定（约36.0 A）以及短路与过温保护。",
+   "总结：DC24V转DC1000V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为5kW / 10kW / 20kW / 30kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC24V to DC1000V step-up converter takes its input from vehicle electronics, control cabinets, AGVs and telecom equipment and feeds high-voltage buses in PV, storage and EV charging. The conversion ratio is 41.67 with an ideal duty cycle of about 97.6%.",
+   "At the 30kW rating, output current is about 30.0 A and maximum input current about 1389 A at 90% efficiency. At the low line of DC18V, input current rises to about 1852 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 3000 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC1000V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 1100V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 5kW / 10kW / 20kW / 30kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "title": "DC24V转DC800V电源怎么选型：功率5kW～30kW、效率≥90%的设计要点",
+  "title_en": "DC24V to DC800V Step-up Converter: Selection Notes for 5kW-30kW, 90% Efficiency",
+  "excerpt": "本文以DC24V转DC800V为例，说明升压比33.33下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC24V to DC800V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 33.33.",
+  "body": [
+   "DC24V转DC800V直流升压电源，输入侧常见于车载电子、工业控制柜、AGV 与通信设备的常用低压，输出侧服务于800V 新能源汽车、光伏与储能，在光伏组串逆变、储能簇级、电动汽车等现场都能见到。它的变换比是33.33，理想占空比约97.0%，属于升压工况。按满载30kW核算：输出电流约37.5 A（5kW档时约6.25 A），输入电流最大约1389 A，效率按不低于90%计。额定24V 输入允许跌到DC18V，此时输入电流会升到约1852 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约3000 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC18V～DC30V范围内；空载输出电压应为DC800V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压880V±2%、过流1.2倍额定（约45.0 A）以及短路与过温保护。",
+   "总结：DC24V转DC800V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为5kW / 10kW / 20kW / 30kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC24V to DC800V step-up converter takes its input from vehicle electronics, control cabinets, AGVs and telecom equipment and feeds 800V electric vehicles, PV and energy storage. The conversion ratio is 33.33 with an ideal duty cycle of about 97.0%.",
+   "At the 30kW rating, output current is about 37.5 A and maximum input current about 1389 A at 90% efficiency. At the low line of DC18V, input current rises to about 1852 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 3000 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC800V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 880V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 5kW / 10kW / 20kW / 30kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "title": "DC24V转DC750V电源怎么选型：功率5kW～30kW、效率≥90%的设计要点",
+  "title_en": "DC24V to DC750V Step-up Converter: Selection Notes for 5kW-30kW, 90% Efficiency",
+  "excerpt": "本文以DC24V转DC750V为例，说明升压比31.25下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC24V to DC750V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 31.25.",
+  "body": [
+   "DC24V转DC750V直流升压电源，输入侧常见于车载电子、工业控制柜、AGV 与通信设备的常用低压，输出侧服务于船舶、轨道交通与工业直流母线，在光伏组串逆变、储能簇级、电动汽车等现场都能见到。它的变换比是31.25，理想占空比约96.8%，属于升压工况。按满载30kW核算：输出电流约40.0 A（5kW档时约6.67 A），输入电流最大约1389 A，效率按不低于90%计。额定24V 输入允许跌到DC18V，此时输入电流会升到约1852 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约3000 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC18V～DC30V范围内；空载输出电压应为DC750V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压825V±2%、过流1.2倍额定（约48.0 A）以及短路与过温保护。",
+   "总结：DC24V转DC750V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为5kW / 10kW / 20kW / 30kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC24V to DC750V step-up converter takes its input from vehicle electronics, control cabinets, AGVs and telecom equipment and feeds marine, rail transit and industrial DC buses. The conversion ratio is 31.25 with an ideal duty cycle of about 96.8%.",
+   "At the 30kW rating, output current is about 40.0 A and maximum input current about 1389 A at 90% efficiency. At the low line of DC18V, input current rises to about 1852 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 3000 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC750V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 825V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 5kW / 10kW / 20kW / 30kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "title": "DC24V转DC700V电源怎么选型：功率5kW～30kW、效率≥90%的设计要点",
+  "title_en": "DC24V to DC700V Step-up Converter: Selection Notes for 5kW-30kW, 90% Efficiency",
+  "excerpt": "本文以DC24V转DC700V为例，说明升压比29.17下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC24V to DC700V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 29.17.",
+  "body": [
+   "DC24V转DC700V直流升压电源，输入侧常见于车载电子、工业控制柜、AGV 与通信设备的常用低压，输出侧服务于光伏组串与储能簇级母线，在光伏组串逆变、储能簇级、电动汽车等现场都能见到。它的变换比是29.17，理想占空比约96.6%，属于升压工况。按满载30kW核算：输出电流约42.9 A（5kW档时约7.14 A），输入电流最大约1389 A，效率按不低于90%计。额定24V 输入允许跌到DC18V，此时输入电流会升到约1852 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约3000 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC18V～DC30V范围内；空载输出电压应为DC700V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压770V±2%、过流1.2倍额定（约51.4 A）以及短路与过温保护。",
+   "总结：DC24V转DC700V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为5kW / 10kW / 20kW / 30kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC24V to DC700V step-up converter takes its input from vehicle electronics, control cabinets, AGVs and telecom equipment and feeds PV strings and storage cluster buses. The conversion ratio is 29.17 with an ideal duty cycle of about 96.6%.",
+   "At the 30kW rating, output current is about 42.9 A and maximum input current about 1389 A at 90% efficiency. At the low line of DC18V, input current rises to about 1852 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 3000 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC700V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 770V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 5kW / 10kW / 20kW / 30kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "title": "DC24V转DC600V电源怎么选型：功率2kW～20kW、效率≥90%的设计要点",
+  "title_en": "DC24V to DC600V Step-up Converter: Selection Notes for 2kW-20kW, 90% Efficiency",
+  "excerpt": "本文以DC24V转DC600V为例，说明升压比25.00下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC24V to DC600V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 25.00.",
+  "body": [
+   "DC24V转DC600V直流升压电源，输入侧常见于车载电子、工业控制柜、AGV 与通信设备的常用低压，输出侧服务于光伏、储能与工业直流母线，在光伏直流侧、储能 PCS、充电桩等现场都能见到。它的变换比是25.00，理想占空比约96.0%，属于升压工况。按满载20kW核算：输出电流约33.3 A（2kW档时约3.33 A），输入电流最大约926 A，效率按不低于90%计。额定24V 输入允许跌到DC18V，此时输入电流会升到约1235 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约2000 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC18V～DC30V范围内；空载输出电压应为DC600V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压660V±2%、过流1.2倍额定（约40.0 A）以及短路与过温保护。",
+   "总结：DC24V转DC600V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为2kW / 5kW / 10kW / 20kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC24V to DC600V step-up converter takes its input from vehicle electronics, control cabinets, AGVs and telecom equipment and feeds PV, energy storage and industrial DC buses. The conversion ratio is 25.00 with an ideal duty cycle of about 96.0%.",
+   "At the 20kW rating, output current is about 33.3 A and maximum input current about 926 A at 90% efficiency. At the low line of DC18V, input current rises to about 1235 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 2000 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC600V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 660V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 2kW / 5kW / 10kW / 20kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-30"
+ },
+ {
   "title": "DC24V转DC540V电源怎么选型：功率2kW～20kW、效率≥90%的设计要点",
   "title_en": "DC24V to DC540V Step-up Converter: Selection Notes for 2kW-20kW, 90% Efficiency",
   "excerpt": "本文以DC24V转DC540V为例，说明升压比22.50下的电流核算、功率档位选择、散热降额与保护配置。",
