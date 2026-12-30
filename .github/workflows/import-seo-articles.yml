@@ -1,0 +1,50 @@
+name: import-seo-articles
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-seo-articles.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and validate article data
+        run: |
+          curl -fsSL -o content/auto_article_bank.json "https://aka.doubaocdn.com/s/QVuMRpOC8E"
+          curl -fsSL -o data/auto_content.json "https://aka.doubaocdn.com/s/UBJ1t5rxu9"
+          curl -fsSL -o data/auto_expanded_keywords.csv "https://aka.doubaocdn.com/s/V3xFvoDL6v"
+          curl -fsSL -o data/auto_expand_state.json "https://aka.doubaocdn.com/s/prXayFiXwo"
+          python3 - <<'PY'
+import json
+for p in ['content/auto_article_bank.json','data/auto_content.json','data/auto_expand_state.json']:
+    json.load(open(p, encoding='utf-8'))
+print('json ok')
+PY
+      - name: Commit and push
+        run: |
+          git config user.name "kjpwr-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/auto_article_bank.json data/auto_content.json data/auto_expanded_keywords.csv data/auto_expand_state.json
+          git commit -m "feat(content): add 6 zh + 3 en SEO/GEO articles and expanded keywords"
+          for i in 1 2 3; do
+            git pull --rebase origin main || true
+            if git push origin main; then break; fi
+            sleep 5
+          done
+      - name: Trigger build-and-deploy
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/build.yml/dispatches" \
+            -d '{"ref":"main"}'
