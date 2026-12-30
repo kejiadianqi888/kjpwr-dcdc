@@ -501,13 +501,108 @@
 500,DC-DC电源OEM,中文,技术选型词/行业应用词,采购与定制,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源定制,/tech/dcdc-custom-odm-oem/,是,高,新增文章页,已发布
 501,直流电源模块定制厂家,中文,技术选型词/行业应用词,采购与定制,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源定制,/tech/dcdc-custom-odm-oem/,是,高,新增文章页,已发布
 502,custom dc-dc converter,中文,技术选型词/行业应用词,采购与定制,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源定制,/tech/dcdc-custom-odm-oem/,是,高,新增文章页,已发布
-503,DC-DC ripple and noise,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
-504,how to measure DC-DC ripple,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
-505,DC-DC EMC troubleshooting,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
-506,DC-DC output filter design,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
-507,switching power supply ripple measurement,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
-508,how to select a DC-DC converter,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
-509,DC-DC converter selection guide,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
-510,DC DC converter sizing,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
-511,step-up or step-down converter,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
-512,DC-DC power supply selection,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+503,DC220V转DC24V,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+504,DC220V转DC24V电源,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+505,直流屏220V转24V,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+506,变电站DC220V转DC24V模块,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+507,电力直流屏DC-DC电源,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+508,220V转24V降压模块,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+509,保护装置24V电源,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+510,通信电源220V转24V,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+511,DC220V转DC24V选型,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+512,DC220V转DC24V接线,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+513,220V转24V直流变换器,中文,技术选型词/行业应用词,行业应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V转DC24V电源,/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+514,DC48V转DC24V,中文,技术选型词/行业应用词,应用改造,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V转DC24V电源,/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+515,DC48V转DC24V电源,中文,技术选型词/行业应用词,应用改造,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V转DC24V电源,/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+516,工业控制柜48V转24V,中文,技术选型词/行业应用词,应用改造,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V转DC24V电源,/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+517,PLC控制柜DC48V转DC24V,中文,技术选型词/行业应用词,应用改造,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V转DC24V电源,/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+518,48V转24V电源选型,中文,技术选型词/行业应用词,应用改造,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V转DC24V电源,/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+519,48V转24V接线,中文,技术选型词/行业应用词,应用改造,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V转DC24V电源,/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+520,工控柜24V电源改造,中文,技术选型词/行业应用词,应用改造,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V转DC24V电源,/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+521,48V转24V直流变换器,中文,技术选型词/行业应用词,应用改造,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V转DC24V电源,/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+522,48V转24V降压电源,中文,技术选型词/行业应用词,应用改造,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V转DC24V电源,/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+523,9-36V转12V电源,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+524,9-36V转24V电源,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+525,18-72V转24V电源,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+526,18-72V转12V电源,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+527,车载DC-DC电源,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+528,蓄电池宽压输入电源,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+529,24V蓄电池转12V,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+530,48V蓄电池转24V,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+531,宽压DC-DC模块,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+532,9-36V转12V降压模块,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+533,18-72V转24V降压电源,中文,技术选型词/行业应用词,选型指南,长尾词,技术/选型解答,自动扩词（专题簇）,1,宽压输入DC-DC电源,/tech/wide-input-dcdc-battery-vehicle-guide/,是,高,新增文章页,已发布
+534,DC600V转DC24V,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+535,DC600V转DC24V电源,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+536,600V转24V电源,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+537,600V转24V降压模块,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+538,高压DC-DC辅助电源,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+539,电动车600V转24V,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+540,AGV高压转24V,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+541,储能电池包600V转24V,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+542,600V转24V隔离电源,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+543,高压直流变换器600V转24V,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+544,600V转24V接线,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+545,高压电池包低压辅助电源,中文,技术选型词/行业应用词,高压应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V转DC24V电源,/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+546,DC-DC电源散热,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+547,DC-DC电源降额,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+548,DC-DC机柜散热,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+549,电源模块温升计算,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+550,开关电源散热设计,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+551,DC-DC效率损耗,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+552,电源降额曲线,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+553,机柜风道设计,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+554,电源高温降额,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+555,密闭机柜散热,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+556,DC-DC电源温升测试,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+557,导轨电源散热,中文,技术选型词/行业应用词,热设计,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源散热降额,/tech/dcdc-cabinet-thermal-derating/,是,高,新增文章页,已发布
+558,DC-DC电源启动冲击,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+559,容性负载启动电流,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+560,DC-DC带电机,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+561,DC-DC电源限流,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+562,电源软启动,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+563,电机启动冲击电流,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+564,LED灯带电源选型,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+565,大电容充电冲击,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+566,DC-DC过流保护,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+567,DC-DC电源容量预留,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+568,容性负载电源选型,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+569,直流电机启动电源,中文,技术选型词/行业应用词,现场应用,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC电源启动冲击,/tech/dcdc-capacitive-motor-led-inrush/,是,高,新增文章页,已发布
+570,DC-DC ripple and noise,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+571,how to measure DC-DC ripple,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+572,DC-DC EMC troubleshooting,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+573,DC-DC output filter design,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+574,switching power supply ripple measurement,英文,技术选型词/行业应用词,EMC and Testing,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC-DC ripple and noise,/en/tech/dcdc-ripple-noise-emc/,是,高,新增文章页,已发布
+575,how to select a DC-DC converter,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+576,DC-DC converter selection guide,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+577,DC DC converter sizing,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+578,step-up or step-down converter,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+579,DC-DC power supply selection,英文,技术选型词/行业应用词,Selection Guide,长尾词,技术/选型解答,自动扩词（专题簇）,1,how to select a DC-DC converter,/en/tech/dcdc-converter-selection-checklist/,是,高,新增文章页,已发布
+580,DC220V to DC24V converter,英文,技术选型词/行业应用词,Applications,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V to DC24V power supply,/en/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+581,DC220V to DC24V power supply,英文,技术选型词/行业应用词,Applications,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V to DC24V power supply,/en/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+582,substation DC-DC converter,英文,技术选型词/行业应用词,Applications,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V to DC24V power supply,/en/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+583,DC panel 220V to 24V,英文,技术选型词/行业应用词,Applications,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V to DC24V power supply,/en/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+584,24V power supply for protection relay,英文,技术选型词/行业应用词,Applications,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V to DC24V power supply,/en/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+585,isolated 220V to 24V converter,英文,技术选型词/行业应用词,Applications,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V to DC24V power supply,/en/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+586,DC220V to DC24V module,英文,技术选型词/行业应用词,Applications,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V to DC24V power supply,/en/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+587,220V DC to 24V DC step-down,英文,技术选型词/行业应用词,Applications,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V to DC24V power supply,/en/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+588,substation auxiliary power supply,英文,技术选型词/行业应用词,Applications,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC220V to DC24V power supply,/en/tech/dc220v-to-dc24v-substation-guide/,是,高,新增文章页,已发布
+589,DC48V to DC24V converter,英文,技术选型词/行业应用词,Retrofit,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V to DC24V converter,/en/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+590,48V to 24V step-down module,英文,技术选型词/行业应用词,Retrofit,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V to DC24V converter,/en/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+591,industrial control cabinet 48V to 24V,英文,技术选型词/行业应用词,Retrofit,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V to DC24V converter,/en/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+592,PLC cabinet DC-DC converter,英文,技术选型词/行业应用词,Retrofit,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V to DC24V converter,/en/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+593,48V to 24V power supply,英文,技术选型词/行业应用词,Retrofit,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V to DC24V converter,/en/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+594,48V to 24V converter wiring,英文,技术选型词/行业应用词,Retrofit,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V to DC24V converter,/en/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+595,48V to 24V buck converter,英文,技术选型词/行业应用词,Retrofit,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V to DC24V converter,/en/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+596,48V bus 24V retrofit,英文,技术选型词/行业应用词,Retrofit,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V to DC24V converter,/en/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+597,48V to 24V industrial power supply,英文,技术选型词/行业应用词,Retrofit,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC48V to DC24V converter,/en/tech/dc48v-to-dc24v-industrial-retrofit/,是,高,新增文章页,已发布
+598,DC600V to DC24V converter,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+599,DC600V to DC24V power supply,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+600,600V to 24V DC converter,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+601,600V to 24V step-down module,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+602,high voltage DC-DC auxiliary supply,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+603,EV 600V to 24V converter,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+604,AGV high voltage to 24V,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+605,battery pack 600V to 24V,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+606,isolated 600V to 24V converter,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布
+607,high voltage battery auxiliary power,英文,技术选型词/行业应用词,High Voltage,长尾词,技术/选型解答,自动扩词（专题簇）,1,DC600V to DC24V power supply,/en/tech/dc600v-to-dc24v-ev-agv-guide/,是,高,新增文章页,已发布

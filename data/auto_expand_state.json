@@ -137,6 +137,30 @@
   {
    "slug": "dcdc-custom-odm-oem",
    "date": "2026-12-30"
+  },
+  {
+   "slug": "dc220v-to-dc24v-substation-guide",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dc48v-to-dc24v-industrial-retrofit",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "wide-input-dcdc-battery-vehicle-guide",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dc600v-to-dc24v-ev-agv-guide",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dcdc-cabinet-thermal-derating",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dcdc-capacitive-motor-led-inrush",
+   "date": "2026-12-30"
   }
  ],
  "published_en_articles": [
@@ -146,6 +170,18 @@
   },
   {
    "slug": "dcdc-ripple-noise-emc",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dc220v-to-dc24v-substation-guide",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dc48v-to-dc24v-industrial-retrofit",
+   "date": "2026-12-30"
+  },
+  {
+   "slug": "dc600v-to-dc24v-ev-agv-guide",
    "date": "2026-12-30"
   }
  ],
@@ -167,6 +203,12 @@
    "products": 0,
    "zh": 0,
    "en": 0
+  },
+  {
+   "date": "2026-12-30",
+   "products": 0,
+   "zh": 6,
+   "en": 3
   }
  ],
  "last_run": "2026-12-30"
