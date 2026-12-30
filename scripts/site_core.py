@@ -399,8 +399,11 @@ def enhance_html(html):
         if not variants:
             return tag
         srcset = ", ".join(f"/img/opt/{fn} {w}w" for w, fn, _ in variants)
-        return (f'<picture><source type="image/webp" srcset="{srcset}" '
-                f'sizes="(max-width: 768px) 100vw, 760px">{tag}</picture>')
+        fallback = variants[0][1]
+        tag = tag.replace(f'src="/img/{ms.group(1)}"', f'src="/img/opt/{fallback}"', 1)
+        if "srcset=" not in tag:
+            tag = tag.replace("<img ", f'<img srcset="{srcset}" sizes="(max-width: 768px) 100vw, 760px" ', 1)
+        return tag
 
     return re.sub(r"<img\b[^>]*>", repl, html)
 
