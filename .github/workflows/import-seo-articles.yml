@@ -20,24 +20,26 @@ jobs:
           fetch-depth: 0
       - name: Download and validate article data
         run: |
+          set -euxo pipefail
           curl -fsSL -o content/auto_article_bank.json "https://aka.doubaocdn.com/s/QVuMRpOC8E"
           curl -fsSL -o data/auto_content.json "https://aka.doubaocdn.com/s/UBJ1t5rxu9"
           curl -fsSL -o data/auto_expanded_keywords.csv "https://aka.doubaocdn.com/s/V3xFvoDL6v"
           curl -fsSL -o data/auto_expand_state.json "https://aka.doubaocdn.com/s/prXayFiXwo"
+          ls -l content/auto_article_bank.json data/auto_content.json data/auto_expanded_keywords.csv data/auto_expand_state.json
           python3 -c "import json; [json.load(open(p, encoding='utf-8')) for p in ['content/auto_article_bank.json','data/auto_content.json','data/auto_expand_state.json']]; print('json ok')"
       - name: Commit and push
         run: |
+          set -euxo pipefail
           git config user.name "kjpwr-bot"
           git config user.email "actions@users.noreply.github.com"
           git add content/auto_article_bank.json data/auto_content.json data/auto_expanded_keywords.csv data/auto_expand_state.json
+          git diff --cached --stat
           git commit -m "feat(content): add 6 zh + 3 en SEO/GEO articles and expanded keywords"
-          for i in 1 2 3; do
-            git pull --rebase origin main || true
-            if git push origin main; then break; fi
-            sleep 5
-          done
+          git pull --rebase origin main
+          git push origin main
       - name: Trigger build-and-deploy
         run: |
+          set -euxo pipefail
           curl -sS -X POST \
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
