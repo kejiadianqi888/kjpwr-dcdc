@@ -1,5 +1,195 @@
 [
  {
+  "title": "DC28V转DC300V电源怎么选型：功率1kW～5kW、效率≥90%的设计要点",
+  "title_en": "DC28V to DC300V Step-up Converter: Selection Notes for 1kW-5kW, 90% Efficiency",
+  "excerpt": "本文以DC28V转DC300V为例，说明升压比10.71下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC300V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 10.71.",
+  "body": [
+   "DC28V转DC300V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于光伏直流侧、储能与工业母线，在电力操作电源、储能 BMS、伺服等现场都能见到。它的变换比是10.71，理想占空比约90.7%，属于升压工况。按满载5kW核算：输出电流约16.7 A（1kW档时约3.33 A），输入电流最大约198 A，效率按不低于90%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约265 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约500 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC300V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压330V±2%、过流1.2倍额定（约20.0 A）以及短路与过温保护。",
+   "总结：DC28V转DC300V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为1kW / 2kW / 3kW / 5kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC300V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds PV DC side, energy storage and industrial buses. The conversion ratio is 10.71 with an ideal duty cycle of about 90.7%.",
+   "At the 5kW rating, output current is about 16.7 A and maximum input current about 198 A at 90% efficiency. At the low line of DC21V, input current rises to about 265 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 500 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC300V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 330V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 1kW / 2kW / 3kW / 5kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "title": "DC28V转DC270V电源怎么选型：功率1kW～5kW、效率≥90%的设计要点",
+  "title_en": "DC28V to DC270V Step-up Converter: Selection Notes for 1kW-5kW, 90% Efficiency",
+  "excerpt": "本文以DC28V转DC270V为例，说明升压比9.64下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC270V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 9.64.",
+  "body": [
+   "DC28V转DC270V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于航空、特种车辆与军工直流母线，在电力操作电源、储能 BMS、伺服等现场都能见到。它的变换比是9.64，理想占空比约89.6%，属于升压工况。按满载5kW核算：输出电流约18.5 A（1kW档时约3.70 A），输入电流最大约198 A，效率按不低于90%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约265 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约500 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC270V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压297V±2%、过流1.2倍额定（约22.2 A）以及短路与过温保护。",
+   "总结：DC28V转DC270V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为1kW / 2kW / 3kW / 5kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC270V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds aviation, special vehicles and military DC buses. The conversion ratio is 9.64 with an ideal duty cycle of about 89.6%.",
+   "At the 5kW rating, output current is about 18.5 A and maximum input current about 198 A at 90% efficiency. At the low line of DC21V, input current rises to about 265 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 500 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC270V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 297V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 1kW / 2kW / 3kW / 5kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "title": "DC28V转DC240V电源怎么选型：功率1kW～5kW、效率≥90%的设计要点",
+  "title_en": "DC28V to DC240V Step-up Converter: Selection Notes for 1kW-5kW, 90% Efficiency",
+  "excerpt": "本文以DC28V转DC240V为例，说明升压比8.57下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC240V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 8.57.",
+  "body": [
+   "DC28V转DC240V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于工业直流母线、船舶与储能系统，在电力操作电源、储能 BMS、伺服等现场都能见到。它的变换比是8.57，理想占空比约88.3%，属于升压工况。按满载5kW核算：输出电流约20.8 A（1kW档时约4.17 A），输入电流最大约198 A，效率按不低于90%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约265 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约500 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC240V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压264V±2%、过流1.2倍额定（约25.0 A）以及短路与过温保护。",
+   "总结：DC28V转DC240V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为1kW / 2kW / 3kW / 5kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC240V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds industrial DC buses, marine and storage systems. The conversion ratio is 8.57 with an ideal duty cycle of about 88.3%.",
+   "At the 5kW rating, output current is about 20.8 A and maximum input current about 198 A at 90% efficiency. At the low line of DC21V, input current rises to about 265 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 500 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC240V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 264V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 1kW / 2kW / 3kW / 5kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "title": "DC28V转DC220V电源怎么选型：功率1kW～5kW、效率≥90%的设计要点",
+  "title_en": "DC28V to DC220V Step-up Converter: Selection Notes for 1kW-5kW, 90% Efficiency",
+  "excerpt": "本文以DC28V转DC220V为例，说明升压比7.86下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC220V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 7.86.",
+  "body": [
+   "DC28V转DC220V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于电力直流屏操作电源、变电站合闸母线，在电力操作电源、储能 BMS、伺服等现场都能见到。它的变换比是7.86，理想占空比约87.3%，属于升压工况。按满载5kW核算：输出电流约22.7 A（1kW档时约4.55 A），输入电流最大约198 A，效率按不低于90%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约265 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约500 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC220V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压242V±2%、过流1.2倍额定（约27.3 A）以及短路与过温保护。",
+   "总结：DC28V转DC220V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为1kW / 2kW / 3kW / 5kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC220V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds substation DC operating supplies and closing buses. The conversion ratio is 7.86 with an ideal duty cycle of about 87.3%.",
+   "At the 5kW rating, output current is about 22.7 A and maximum input current about 198 A at 90% efficiency. At the low line of DC21V, input current rises to about 265 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 500 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC220V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 242V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 1kW / 2kW / 3kW / 5kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "title": "DC28V转DC200V电源怎么选型：功率1kW～5kW、效率≥90%的设计要点",
+  "title_en": "DC28V to DC200V Step-up Converter: Selection Notes for 1kW-5kW, 90% Efficiency",
+  "excerpt": "本文以DC28V转DC200V为例，说明升压比7.14下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC200V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 7.14.",
+  "body": [
+   "DC28V转DC200V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于储能系统、电动车辆与工业直流母线，在电力操作电源、储能 BMS、伺服等现场都能见到。它的变换比是7.14，理想占空比约86.0%，属于升压工况。按满载5kW核算：输出电流约25.0 A（1kW档时约5.00 A），输入电流最大约198 A，效率按不低于90%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约265 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合建议采用隔离型方案（升压比已超出常规Boost的舒适区）。满载损耗约500 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC200V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压220V±2%、过流1.2倍额定（约30.0 A）以及短路与过温保护。",
+   "总结：DC28V转DC200V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为1kW / 2kW / 3kW / 5kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC200V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds energy storage systems, electric vehicles and industrial DC buses. The conversion ratio is 7.14 with an ideal duty cycle of about 86.0%.",
+   "At the 5kW rating, output current is about 25.0 A and maximum input current about 198 A at 90% efficiency. At the low line of DC21V, input current rises to about 265 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is isolated push-pull/full-bridge boost. Full-load loss is about 500 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC200V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 220V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 1kW / 2kW / 3kW / 5kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "title": "DC28V转DC110V电源怎么选型：功率300W～2kW、效率≥93%的设计要点",
+  "title_en": "DC28V to DC110V Step-up Converter: Selection Notes for 300W-2kW, 93% Efficiency",
+  "excerpt": "本文以DC28V转DC110V为例，说明升压比3.93下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC110V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 3.93.",
+  "body": [
+   "DC28V转DC110V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于电力直流屏、变电站控制母线的标准电压，在电力直流屏、变电站操作电源、通信等现场都能见到。它的变换比是3.93，理想占空比约74.5%，属于升压工况。按满载2kW核算：输出电流约18.2 A（300W档时约2.73 A），输入电流最大约76.8 A，效率按不低于93%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约102 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合可采用非隔离Boost拓扑，效率高、体积小；系统要求输入输出隔离时再改选隔离机型。满载损耗约140 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC110V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压121V±2%、过流1.2倍额定（约21.8 A）以及短路与过温保护。",
+   "总结：DC28V转DC110V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为300W / 500W / 1kW / 2kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC110V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds power DC panels and substation control buses. The conversion ratio is 3.93 with an ideal duty cycle of about 74.5%.",
+   "At the 2kW rating, output current is about 18.2 A and maximum input current about 76.8 A at 93% efficiency. At the low line of DC21V, input current rises to about 102 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is non-isolated boost. Full-load loss is about 140 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC110V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 121V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 300W / 500W / 1kW / 2kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "title": "DC28V转DC100V电源怎么选型：功率300W～2kW、效率≥93%的设计要点",
+  "title_en": "DC28V to DC100V Step-up Converter: Selection Notes for 300W-2kW, 93% Efficiency",
+  "excerpt": "本文以DC28V转DC100V为例，说明升压比3.57下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC100V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 3.57.",
+  "body": [
+   "DC28V转DC100V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于工业控制、船舶与实验室直流母线，在电力直流屏、变电站操作电源、通信等现场都能见到。它的变换比是3.57，理想占空比约72.0%，属于升压工况。按满载2kW核算：输出电流约20.0 A（300W档时约3.00 A），输入电流最大约76.8 A，效率按不低于93%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约102 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合可采用非隔离Boost拓扑，效率高、体积小；系统要求输入输出隔离时再改选隔离机型。满载损耗约140 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC100V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压110V±2%、过流1.2倍额定（约24.0 A）以及短路与过温保护。",
+   "总结：DC28V转DC100V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为300W / 500W / 1kW / 2kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC100V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds industrial control, marine and laboratory DC buses. The conversion ratio is 3.57 with an ideal duty cycle of about 72.0%.",
+   "At the 2kW rating, output current is about 20.0 A and maximum input current about 76.8 A at 93% efficiency. At the low line of DC21V, input current rises to about 102 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is non-isolated boost. Full-load loss is about 140 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC100V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 110V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 300W / 500W / 1kW / 2kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "title": "DC28V转DC96V电源怎么选型：功率300W～2kW、效率≥93%的设计要点",
+  "title_en": "DC28V to DC96V Step-up Converter: Selection Notes for 300W-2kW, 93% Efficiency",
+  "excerpt": "本文以DC28V转DC96V为例，说明升压比3.43下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC96V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 3.43.",
+  "body": [
+   "DC28V转DC96V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于通信机房、储能电池簇与工业控制母线，在电力直流屏、变电站操作电源、通信等现场都能见到。它的变换比是3.43，理想占空比约70.8%，属于升压工况。按满载2kW核算：输出电流约20.8 A（300W档时约3.12 A），输入电流最大约76.8 A，效率按不低于93%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约102 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合可采用非隔离Boost拓扑，效率高、体积小；系统要求输入输出隔离时再改选隔离机型。满载损耗约140 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC96V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压106V±2%、过流1.2倍额定（约25.0 A）以及短路与过温保护。",
+   "总结：DC28V转DC96V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为300W / 500W / 1kW / 2kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC96V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds telecom rooms, storage battery clusters and industrial control buses. The conversion ratio is 3.43 with an ideal duty cycle of about 70.8%.",
+   "At the 2kW rating, output current is about 20.8 A and maximum input current about 76.8 A at 93% efficiency. At the low line of DC21V, input current rises to about 102 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is non-isolated boost. Full-load loss is about 140 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC96V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 106V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 300W / 500W / 1kW / 2kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "title": "DC28V转DC72V电源怎么选型：功率300W～2kW、效率≥93%的设计要点",
+  "title_en": "DC28V to DC72V Step-up Converter: Selection Notes for 300W-2kW, 93% Efficiency",
+  "excerpt": "本文以DC28V转DC72V为例，说明升压比2.57下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC72V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 2.57.",
+  "body": [
+   "DC28V转DC72V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于电动车辆、叉车与离网光伏电池组，在电力直流屏、变电站操作电源、通信等现场都能见到。它的变换比是2.57，理想占空比约61.1%，属于升压工况。按满载2kW核算：输出电流约27.8 A（300W档时约4.17 A），输入电流最大约76.8 A，效率按不低于93%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约102 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合可采用非隔离Boost拓扑，效率高、体积小；系统要求输入输出隔离时再改选隔离机型。满载损耗约140 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC72V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压79V±2%、过流1.2倍额定（约33.3 A）以及短路与过温保护。",
+   "总结：DC28V转DC72V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为300W / 500W / 1kW / 2kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC72V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds electric vehicles, forklifts and off-grid PV battery packs. The conversion ratio is 2.57 with an ideal duty cycle of about 61.1%.",
+   "At the 2kW rating, output current is about 27.8 A and maximum input current about 76.8 A at 93% efficiency. At the low line of DC21V, input current rises to about 102 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is non-isolated boost. Full-load loss is about 140 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC72V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 79V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 300W / 500W / 1kW / 2kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "title": "DC28V转DC60V电源怎么选型：功率300W～2kW、效率≥94%的设计要点",
+  "title_en": "DC28V to DC60V Step-up Converter: Selection Notes for 300W-2kW, 94% Efficiency",
+  "excerpt": "本文以DC28V转DC60V为例，说明升压比2.14下的电流核算、功率档位选择、散热降额与保护配置。",
+  "excerpt_en": "A practical look at DC28V to DC60V conversion: current on both sides, power ratings, thermal derating and protection at a ratio of 2.14.",
+  "body": [
+   "DC28V转DC60V直流升压电源，输入侧常见于航空地面电源、特种车辆与军工电子母线，输出侧服务于工业安全电压上限附近的控制与通信电源，在通信基站、AGV 与机器人、车载等现场都能见到。它的变换比是2.14，理想占空比约53.3%，属于升压工况。按满载2kW核算：输出电流约33.3 A（300W档时约5.00 A），输入电流最大约76.0 A，效率按不低于94%计。额定28V 输入允许跌到DC21V，此时输入电流会升到约101 A，输入侧熔断器与线径必须按这一电流选取。",
+   "拓扑上，这一组合可采用非隔离Boost拓扑，效率高、体积小；系统要求输入输出隔离时再改选隔离机型。满载损耗约120 W，机柜内必须留出风道，45℃以上按1%～2%/℃降额使用，密闭空间建议加大风量或改液冷。",
+   "现场接线先接PE再接输入输出，上电前确认输入在DC21V～DC35V范围内；空载输出电压应为DC60V±1%，带载后按30%、50%、80%、100%逐点记录电压、纹波与温升。保护建议设置输出过压66V±2%、过流1.2倍额定（约40.0 A）以及短路与过温保护。",
+   "总结：DC28V转DC60V电源选型的关键在三点——按输出电流反推输入电流选线径与保险丝、按现场最高温度降额选功率档、按系统接地方案决定是否隔离。本组合可选功率档为300W / 500W / 1kW / 2kW，详细参数表、功率电流对照、接线步骤与验收清单已整理在官网产品页。需要选型支持可通过官网联系表单或邮箱与我们联系。"
+  ],
+  "body_en": [
+   "A DC28V to DC60V step-up converter takes its input from aircraft ground power, special vehicles and military electronics and feeds control and telecom supplies near the industrial safety-voltage limit. The conversion ratio is 2.14 with an ideal duty cycle of about 53.3%.",
+   "At the 2kW rating, output current is about 33.3 A and maximum input current about 76.0 A at 94% efficiency. At the low line of DC21V, input current rises to about 101 A, which sets fuse and cable sizing on the input side.",
+   "The recommended topology is non-isolated boost. Full-load loss is about 120 W, so keep an airflow path and derate 1%-2% per degree above 45C. Accept with no-load output at DC60V +/-1%, then load at 30/50/80/100% and record ripple and temperature rise; set output OVP near 66V and OCP at 1.2x rated current.",
+   "Power ratings for this combination are 300W / 500W / 1kW / 2kW. Full ratings, current tables, wiring steps and acceptance checklists are on the product page; contact us through the website form or by email for selection support."
+  ],
+  "date": "2026-12-31"
+ },
+ {
   "title": "DC28V转DC48V电源怎么选型：功率100W～1kW、效率≥94%的设计要点",
   "title_en": "DC28V to DC48V Step-up Converter: Selection Notes for 100W-1kW, 94% Efficiency",
   "excerpt": "本文以DC28V转DC48V为例，说明升压比1.71下的电流核算、功率档位选择、散热降额与保护配置。",
