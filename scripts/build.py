@@ -10,6 +10,7 @@ import build_en as E
 import build_seo as S
 import build_seo_content as X
 import auto_articles as A
+import mass_articles as MR
 
 
 def main():
@@ -31,6 +32,7 @@ def main():
     Z.build_tech()
     X.build_zh()
     A.run_zh()
+    MR.run_mass_zh(int(__import__("os").environ.get("MASS_TOTAL", "10000")))
     Z.build_news()
     Z.build_cases()
     Z.build_faq()
@@ -52,6 +54,7 @@ def main():
     E.build_en_misc()
     S.build_seo()
     A.post_seo()
+    MR.post_llms()
     for name in ("img", "assets"):
         src = ROOT / name
         if src.exists():
